@@ -35,6 +35,8 @@
       --glass-strong: rgba(16, 18, 24, 0.78);
       --glass-nav: rgba(16, 18, 24, 0.72);
       --glass-nav-text: #ffffff;
+      --glass-nav-pill: rgba(255, 255, 255, 0.16);
+      --glass-nav-rim: rgba(255, 255, 255, 0.30);
       --glass-border-top: rgba(255, 255, 255, 0.24);
       --glass-border-bottom: rgba(255, 255, 255, 0.08);
       --glow-1: rgba(14, 33, 102, 0.62);
@@ -65,6 +67,8 @@
       --glass-strong: rgba(14, 34, 27, 0.84);
       --glass-nav: rgba(14, 34, 27, 0.78);
       --glass-nav-text: #f3f7f4;
+      --glass-nav-pill: rgba(229, 193, 88, 0.22);
+      --glass-nav-rim: rgba(229, 193, 88, 0.38);
       --glass-border-top: rgba(229, 193, 88, 0.30);
       --glass-border-bottom: rgba(229, 193, 88, 0.12);
       --glow-1: rgba(23, 77, 58, 0.65);
@@ -94,6 +98,8 @@
       --glass-strong: rgba(20, 30, 51, 0.85);
       --glass-nav: rgba(20, 30, 51, 0.78);
       --glass-nav-text: #f1f5f9;
+      --glass-nav-pill: rgba(125, 211, 252, 0.22);
+      --glass-nav-rim: rgba(125, 211, 252, 0.38);
       --glass-border-top: rgba(125, 211, 252, 0.30);
       --glass-border-bottom: rgba(186, 230, 253, 0.12);
       --glow-1: rgba(30, 58, 110, 0.65);
@@ -123,6 +129,8 @@
       --glass-strong: rgba(255, 255, 255, 0.94);
       --glass-nav: rgba(28, 27, 24, 0.86);
       --glass-nav-text: #ffffff;
+      --glass-nav-pill: rgba(255, 255, 255, 0.20);
+      --glass-nav-rim: rgba(255, 255, 255, 0.34);
       --glass-border-top: rgba(26, 26, 26, 0.14);
       --glass-border-bottom: rgba(26, 26, 26, 0.06);
       --glow-1: rgba(229, 220, 200, 0.72);
@@ -144,23 +152,27 @@
       --card-shadow: 0 14px 36px rgba(26, 26, 26, 0.08);
     }
 
-    /* Optional Lite Performance Mode live preview */
     [data-lite="true"] {
       --blur-amount: 0px;
     }
 
     /* =====================================================================
-       BASE RESET & TYPOGRAPHY
+       1. APP-LIKE FEEL: ZERO TEXT SELECTION & ZERO TAP HIGHLIGHT
        ===================================================================== */
-    *, *::before, *::after {
+    html, body, *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
       scroll-behavior: smooth;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -185,10 +197,24 @@
       border: none;
       background: none;
       color: inherit;
+      touch-action: manipulation;
+    }
+
+    /* Unified tactile press feedback */
+    .pressable {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.25s ease,
+                  border-color 0.25s ease,
+                  color 0.22s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .pressable:active {
+      transform: scale(0.96) !important;
     }
 
     /* =====================================================================
-       AMBIENT RADIAL MESH GLOWS (Sada Backdrop Signature)
+       AMBIENT RADIAL MESH GLOWS
        ===================================================================== */
     .ambient-backdrop {
       position: fixed;
@@ -308,6 +334,7 @@
       border-radius: 11px;
       flex-shrink: 0;
       box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      pointer-events: none;
     }
 
     .brand-name {
@@ -358,7 +385,6 @@
       font-size: 0.84rem;
       font-weight: 800;
       box-shadow: var(--cta-shadow);
-      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.35s ease, color 0.35s ease;
       white-space: nowrap;
     }
 
@@ -373,7 +399,7 @@
     }
 
     /* =====================================================================
-       INTERACTIVE 4-THEME SWITCHER BAR (Floating Pill)
+       INTERACTIVE 4-THEME SWITCHER BAR
        ===================================================================== */
     .theme-bar-wrap {
       display: flex;
@@ -414,7 +440,6 @@
       font-weight: 700;
       color: var(--text-secondary);
       border: 1px solid transparent;
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .theme-pill:hover {
@@ -444,7 +469,7 @@
     .swatch-cream { background: linear-gradient(135deg, #f6f4ee 55%, #2b59c3 100%); border-color: rgba(26, 26, 26, 0.35); }
 
     /* =====================================================================
-       HERO SECTION (Mobile-First)
+       HERO SECTION (Zero Layout Shift Alignment)
        ===================================================================== */
     .hero {
       padding: 28px 0 54px;
@@ -454,7 +479,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 36px;
-      align-items: center;
+      align-items: start;
     }
 
     .hero-copy {
@@ -512,7 +537,6 @@
       font-weight: 500;
     }
 
-    /* Download CTA Card */
     .download-cluster {
       display: flex;
       flex-direction: column;
@@ -540,19 +564,11 @@
       font-size: 1.02rem;
       font-weight: 800;
       box-shadow: var(--cta-shadow);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.25s ease,
-                  background-color 0.35s ease,
-                  color 0.35s ease;
       min-width: 240px;
     }
 
     .btn-primary:hover {
       transform: translateY(-2px) scale(1.015);
-    }
-
-    .btn-primary:active {
-      transform: translateY(0) scale(0.99);
     }
 
     .btn-secondary {
@@ -569,7 +585,6 @@
       color: var(--text-primary);
       font-size: 0.94rem;
       font-weight: 700;
-      transition: transform 0.2s ease, border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .btn-secondary:hover {
@@ -612,7 +627,7 @@
     }
 
     /* =====================================================================
-       INTERACTIVE PHONE MOCKUP (Live Sada UI Preview)
+       3 & 4. FIXED-HEIGHT INTERACTIVE SADA PHONE MOCKUP + REAL LIQUID GLASS NAV
        ===================================================================== */
     .phone-stage {
       display: flex;
@@ -620,28 +635,30 @@
       position: relative;
     }
 
+    /* Strict fixed dimensions -> ZERO layout shift anywhere on the page */
     .phone-frame {
       position: relative;
       width: 100%;
-      max-width: 318px;
-      border-radius: 40px;
-      padding: 12px;
+      max-width: 332px;
+      height: 604px;
+      border-radius: 42px;
+      padding: 11px;
       background: linear-gradient(160deg, var(--glass-border-top), var(--surface) 45%, var(--glass-border-bottom));
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55),
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.56),
                   inset 0 1px 0 var(--glass-border-top);
       transition: background 0.45s ease;
+      contain: layout size style;
     }
 
     .phone-screen {
       position: relative;
+      width: 100%;
+      height: 100%;
       background: var(--bg);
-      border-radius: 30px;
+      border-radius: 32px;
       overflow: hidden;
-      padding: 14px 14px 16px;
-      min-height: 495px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
       border: 1px solid var(--divider);
       transition: background-color 0.45s ease;
     }
@@ -650,124 +667,133 @@
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
-      height: 180px;
+      height: 190px;
       background: radial-gradient(ellipse at 50% -20%, var(--glow-1), transparent 72%);
       pointer-events: none;
+      z-index: 0;
+    }
+
+    .phone-top-chrome {
+      position: relative;
+      z-index: 3;
+      padding: 12px 14px 8px;
+      flex-shrink: 0;
     }
 
     .phone-notch {
-      width: 82px;
+      width: 84px;
       height: 18px;
       border-radius: 999px;
       background: #0a0a0c;
-      margin: 0 auto 2px;
-      position: relative;
-      z-index: 2;
+      margin: 0 auto 10px;
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .mock-topbar {
-      position: relative;
-      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .mock-title-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
     }
 
     .mock-app-icon {
       width: 28px;
       height: 28px;
       border-radius: 8px;
+      flex-shrink: 0;
+      pointer-events: none;
     }
 
     .mock-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .mock-theme-tag {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .mock-world-tabs {
+    /* Strictly fixed scrollable inner viewport — hidden scrollbar, zero frame resize */
+    .mock-viewport {
       position: relative;
       z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      padding: 4px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--divider);
+      flex: 1 1 0;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 4px 13px 136px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
 
-    .mock-world-btn {
-      padding: 6px 4px;
-      border-radius: 10px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      transition: all 0.25s ease;
+    .mock-viewport::-webkit-scrollbar {
+      display: none;
     }
 
-    .mock-world-btn.active {
-      background: var(--accent);
-      color: var(--cta-text);
-    }
-
-    [data-theme="oled"] .mock-world-btn.active {
-      color: #000000;
-    }
-
-    [data-theme="cream"] .mock-world-btn.active {
-      color: #ffffff;
-    }
-
-    .mock-content {
-      position: relative;
-      z-index: 2;
+    .mock-screen-pane {
       display: flex;
       flex-direction: column;
       gap: 9px;
-      flex: 1;
+      animation: paneFade 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes paneFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .mock-hero-card {
-      padding: 13px;
+      padding: 12px 13px;
       border-radius: 18px;
       background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--surface)), var(--surface));
       border: 1px solid var(--glass-border-top);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .mock-hero-eyebrow {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 800;
       color: var(--accent);
     }
 
     .mock-hero-heading {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 800;
       line-height: 1.35;
     }
 
     .mock-hero-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-secondary);
+    }
+
+    .mock-section-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      padding: 2px 3px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .mock-track-list {
@@ -777,25 +803,36 @@
     }
 
     .mock-track {
+      width: 100%;
+      text-align: right;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       padding: 8px 10px;
-      border-radius: 14px;
+      border-radius: 15px;
       background: var(--surface);
       border: 1px solid var(--divider);
     }
 
+    .mock-track:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .mock-track.is-playing {
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
     .mock-track-art {
-      width: 34px;
-      height: 34px;
+      width: 35px;
+      height: 35px;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       flex-shrink: 0;
     }
 
@@ -805,61 +842,269 @@
     }
 
     .mock-track-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-primary);
+    }
+
+    .mock-track.is-playing .mock-track-title {
+      color: var(--accent);
+    }
+
+    .mock-track-artist {
+      font-size: 0.65rem;
+      color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .mock-track-artist {
-      font-size: 0.68rem;
-      color: var(--text-secondary);
-    }
-
     .mock-badge-offline {
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 6px;
       background: color-mix(in srgb, var(--accent-green) 18%, transparent);
       color: var(--accent-green);
+      flex-shrink: 0;
     }
 
-    /* Mini Player + Liquid Glass Nav inside Phone Mockup */
-    .mock-miniplayer {
-      position: relative;
-      z-index: 2;
+    .mock-badge-live {
+      font-size: 0.58rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(220, 38, 38, 0.20);
+      color: #f87171;
+      flex-shrink: 0;
+    }
+
+    /* Search chips inside Phone Mockup */
+    .mock-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mock-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--divider);
+    }
+
+    .mock-chip.active {
+      background: var(--accent);
+      color: var(--cta-text);
+      border-color: var(--accent);
+    }
+
+    [data-theme="oled"] .mock-chip.active { color: #000000; }
+    [data-theme="cream"] .mock-chip.active { color: #ffffff; }
+
+    /* Interactive Settings & EQ inside Phone Mockup */
+    .mock-setting-card {
+      padding: 10px 11px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .mock-setting-row {
+      width: 100%;
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 8px 10px;
-      border-radius: 18px;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: right;
+    }
+
+    .mock-setting-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .mock-setting-sub {
+      font-size: 0.63rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--glass-border-top);
+      flex-shrink: 0;
+      transition: background-color 0.22s ease;
+    }
+
+    .mini-switch.on {
+      background: var(--accent);
+    }
+
+    .mini-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mini-switch.on::after {
+      transform: translateX(-16px);
+    }
+
+    .mock-eq-visual {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      height: 44px;
+      padding: 6px 8px;
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+      border: 1px solid var(--divider);
+    }
+
+    .mock-eq-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .mock-eq-bar {
+      width: 7px;
+      border-radius: 999px;
+      background: linear-gradient(to top, var(--accent-strong), var(--accent));
+      transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .mock-eq-hz {
+      font-size: 0.52rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .mock-mushaf-preview {
+      padding: 10px 12px;
+      border-radius: 13px;
+      text-align: center;
+      border: 1px solid var(--divider);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .mock-mushaf-preview.mode-dark { background: #101216; color: #f4f4f6; }
+    .mock-mushaf-preview.mode-paper { background: #f5ecd8; color: #2b2116; }
+    .mock-mushaf-preview.mode-night { background: #0c1726; color: #d8e8ff; }
+
+    .mock-mushaf-ayah {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .mock-mushaf-ref {
+      font-size: 0.6rem;
+      opacity: 0.72;
+    }
+
+    /* =====================================================================
+       FLOATING BOTTOM DOCK: MINI PLAYER + REAL LIQUID GLASS NAV BAR
+       ===================================================================== */
+    .phone-bottom-dock {
+      position: absolute;
+      inset: auto 10px 10px 10px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      pointer-events: none;
+    }
+
+    .phone-bottom-dock > * {
+      pointer-events: auto;
+    }
+
+    /* FloatingGlassMiniPlayer */
+    .mock-miniplayer {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px 9px;
+      border-radius: 22px;
       background: var(--glass-strong);
       border: 1px solid var(--glass-border-top);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32),
+                  inset 0 1px 0 var(--glass-border-top);
+      overflow: hidden;
+    }
+
+    [data-lite="true"] .mock-miniplayer {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--surface-elevated);
+    }
+
+    .mock-mini-progress {
+      position: absolute;
+      inset: auto 12px 0 12px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--divider);
+      overflow: hidden;
+    }
+
+    .mock-mini-progress-fill {
+      width: 46%;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.4s ease;
     }
 
     .eq-bars {
       display: flex;
       align-items: flex-end;
-      gap: 2.5px;
+      gap: 2px;
       height: 16px;
       width: 18px;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .eq-bars span {
       width: 3px;
       border-radius: 3px;
       background: var(--accent);
-      animation: eqBounce 1.05s infinite ease-in-out alternate;
+      animation: eqBounce 0.95s infinite ease-in-out alternate;
     }
 
     .eq-bars span:nth-child(1) { height: 7px; animation-delay: 0s; }
     .eq-bars span:nth-child(2) { height: 15px; animation-delay: 0.22s; }
-    .eq-bars span:nth-child(3) { height: 10px; animation-delay: 0.45s; }
+    .eq-bars span:nth-child(3) { height: 10px; animation-delay: 0.44s; }
 
     .eq-bars.paused span {
       animation-play-state: paused;
@@ -871,53 +1116,118 @@
       100% { height: 16px; }
     }
 
+    .mock-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.54rem;
+      font-weight: 800;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .mock-mini-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
     .mock-play-btn {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: var(--cta-bg);
       color: var(--cta-text);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.15s ease;
     }
 
-    .mock-play-btn:active {
-      transform: scale(0.92);
-    }
-
-    .mock-glass-nav {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding: 8px 10px;
-      border-radius: 999px;
-      background: var(--glass-nav);
-      color: var(--glass-nav-text);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.32);
-    }
-
-    .mock-nav-dot {
+    .mock-next-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 28px;
-      border-radius: 999px;
-      opacity: 0.62;
-      font-size: 0.72rem;
+      opacity: 0.85;
     }
 
-    .mock-nav-dot.active {
+    /* Real LiquidGlassNavBar Capsule with Sliding Optical Pill */
+    .mock-liquid-nav {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      height: 54px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--glass-nav);
+      color: var(--glass-nav-text);
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border: 1px solid var(--glass-nav-rim);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.36),
+                  inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.4s ease;
+    }
+
+    [data-lite="true"] .mock-liquid-nav {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .mock-nav-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: 4px;
+      width: calc((100% - 8px) / 5);
+      border-radius: 999px;
+      background: var(--glass-nav-pill);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
+                  0 4px 14px rgba(0, 0, 0, 0.22);
+      transition: transform 0.36s cubic-bezier(0.34, 1.38, 0.64, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .mock-nav-btn {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      color: var(--glass-nav-text);
+      opacity: 0.62;
+      transition: opacity 0.22s ease, transform 0.18s ease;
+    }
+
+    .mock-nav-btn.active {
       opacity: 1;
-      background: rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .mock-nav-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .mock-nav-btn span {
+      font-size: 0.56rem;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
     }
 
     /* =====================================================================
@@ -954,24 +1264,24 @@
     }
 
     /* =====================================================================
-       FEATURES BENTO GRID
+       5. INTERACTIVE FEATURES BENTO GRID + TAG ACCORDION DETAIL BOX
        ===================================================================== */
     .features-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 16px;
+      align-items: start;
     }
 
     .feature-card {
       padding: 24px 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .feature-card:hover {
-      transform: translateY(-4px);
-      border-color: color-mix(in srgb, var(--accent) 52%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 46%, transparent);
     }
 
     .feature-icon {
@@ -1015,22 +1325,115 @@
       line-height: 1.72;
     }
 
+    .feature-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     .feature-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-top: auto;
-      padding-top: 4px;
+      gap: 8px;
     }
 
-    .feature-tag {
-      font-size: 0.74rem;
+    .feature-tag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: var(--surface-elevated);
       color: var(--text-secondary);
       border: 1px solid var(--divider);
+    }
+
+    .feature-tag-btn:hover {
+      color: var(--text-primary);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    .feature-tag-btn .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.5;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .feature-tag-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    .feature-tag-btn.active .tag-dot {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+
+    /* Smooth CSS Grid Accordion Detail Box */
+    .feature-detail-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.26s ease,
+                  margin-top 0.28s ease;
+      margin-top: 0;
+    }
+
+    .feature-detail-wrap.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 4px;
+    }
+
+    .feature-detail-inner {
+      overflow: hidden;
+    }
+
+    .feature-detail-box {
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feature-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .feature-detail-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .feature-detail-close {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+    }
+
+    .feature-detail-body {
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      line-height: 1.68;
     }
 
     /* =====================================================================
@@ -1051,7 +1454,6 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .theme-preview-card:hover {
@@ -1083,41 +1485,12 @@
       gap: 7px;
     }
 
-    .mini-ui-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-    }
-
-    .mini-ui-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      flex: 1;
-    }
-
-    .mini-ui-line {
-      height: 4px;
-      border-radius: 4px;
-    }
-
-    .mini-ui-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .mini-ui-nav {
-      width: 58%;
-      height: 11px;
-      border-radius: 999px;
-    }
-
-    .mini-ui-fab {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-    }
+    .mini-ui-dot { width: 11px; height: 11px; border-radius: 50%; }
+    .mini-ui-lines { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+    .mini-ui-line { height: 4px; border-radius: 4px; }
+    .mini-ui-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .mini-ui-nav { width: 58%; height: 11px; border-radius: 999px; }
+    .mini-ui-fab { width: 13px; height: 13px; border-radius: 50%; }
 
     .theme-card-title {
       font-size: 0.86rem;
@@ -1260,6 +1633,7 @@
       margin: 0 auto 14px;
       display: block;
       box-shadow: 0 14px 36px rgba(37, 99, 235, 0.35);
+      pointer-events: none;
     }
 
     .final-cta h2 {
@@ -1326,49 +1700,31 @@
     }
 
     /* =====================================================================
-       RESPONSIVE BREAKPOINTS (Tablet & Desktop)
+       RESPONSIVE BREAKPOINTS
        ===================================================================== */
     @media (min-width: 640px) {
-      .theme-bar-label {
-        display: inline;
-      }
-      .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .steps-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .step-card {
-        flex-direction: column;
-      }
+      .theme-bar-label { display: inline; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+      .step-card { flex-direction: column; }
     }
 
     @media (min-width: 880px) {
-      .nav-links {
-        display: flex;
-      }
-      .hero {
-        padding: 46px 0 72px;
-      }
+      .nav-links { display: flex; }
+      .hero { padding: 46px 0 72px; }
       .hero-grid {
-        grid-template-columns: 1.2fr 0.8fr;
+        grid-template-columns: 1.18fr 0.82fr;
         gap: 48px;
+        align-items: start;
       }
       .hero-copy {
         text-align: right;
+        padding-top: 28px;
       }
-      .hero-subtitle {
-        margin: 0 0 28px;
-      }
-      .download-cluster {
-        align-items: flex-start;
-      }
-      .cta-row {
-        justify-content: flex-start;
-      }
-      .themes-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .hero-subtitle { margin: 0 0 28px; }
+      .download-cluster { align-items: flex-start; }
+      .cta-row { justify-content: flex-start; }
+      .themes-grid { grid-template-columns: repeat(4, 1fr); }
     }
   </style>
 </head>
@@ -1383,21 +1739,21 @@
   <!-- Floating Liquid Glass Header -->
   <header class="site-header">
     <nav class="nav-shell" aria-label="التنقل الرئيسي">
-      <a href="#top" class="brand-link">
-        <img src="icon.png" alt="أيقونة تطبيق صدى" class="brand-icon" width="36" height="36" />
+      <a href="#top" class="brand-link pressable">
+        <img src="icon.png" alt="أيقونة تطبيق صدى" class="brand-icon" width="36" height="36" draggable="false" />
         <span class="brand-name">صدى</span>
-        <span class="version-pill js-version-badge">v1.6.3</span>
+        <span class="version-pill js-version-badge" dir="ltr">v1.6.4</span>
       </a>
 
       <div class="nav-links">
-        <a href="#features">المميزات</a>
-        <a href="#themes">الثيمات الأربعة</a>
-        <a href="#install">طريقة التثبيت</a>
+        <a href="#features" class="pressable">المميزات</a>
+        <a href="#themes" class="pressable">الثيمات الأربعة</a>
+        <a href="#install" class="pressable">طريقة التثبيت</a>
       </div>
 
       <a
         href="https://github.com/ABDO-A-E/sada/releases/latest/download/Sada.apk"
-        class="nav-cta js-download-link"
+        class="nav-cta pressable js-download-link"
         rel="noopener"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1414,19 +1770,19 @@
       <div class="theme-bar-wrap">
         <div class="theme-switcher-bar" role="radiogroup" aria-label="جرّب ثيمات تطبيق صدى الأربعة">
           <span class="theme-bar-label">جرّب ثيمات صدى:</span>
-          <button type="button" class="theme-pill active" data-theme-target="oled" role="radio" aria-checked="true">
+          <button type="button" class="theme-pill pressable active" data-theme-target="oled" role="radio" aria-checked="true">
             <span class="swatch swatch-oled"></span>
             <span>الأسود OLED</span>
           </button>
-          <button type="button" class="theme-pill" data-theme-target="emerald" role="radio" aria-checked="false">
+          <button type="button" class="theme-pill pressable" data-theme-target="emerald" role="radio" aria-checked="false">
             <span class="swatch swatch-emerald"></span>
             <span>الأخضر الزمردي</span>
           </button>
-          <button type="button" class="theme-pill" data-theme-target="navy" role="radio" aria-checked="false">
+          <button type="button" class="theme-pill pressable" data-theme-target="navy" role="radio" aria-checked="false">
             <span class="swatch swatch-navy"></span>
             <span>الأزرق الليلي</span>
           </button>
-          <button type="button" class="theme-pill" data-theme-target="cream" role="radio" aria-checked="false">
+          <button type="button" class="theme-pill pressable" data-theme-target="cream" role="radio" aria-checked="false">
             <span class="swatch swatch-cream"></span>
             <span>النهاري الدافئ</span>
           </button>
@@ -1458,7 +1814,7 @@
                 <a
                   id="download-btn-hero"
                   href="https://github.com/ABDO-A-E/sada/releases/latest/download/Sada.apk"
-                  class="btn-primary js-download-link"
+                  class="btn-primary pressable js-download-link"
                   rel="noopener"
                 >
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1466,7 +1822,7 @@
                   </svg>
                   <span>تحميل صدى للأندرويد</span>
                 </a>
-                <a href="#install" class="btn-secondary">
+                <a href="#install" class="btn-secondary pressable">
                   <span>خطوات التثبيت</span>
                 </a>
               </div>
@@ -1474,7 +1830,7 @@
               <div class="release-meta" aria-live="polite">
                 <span class="meta-chip">
                   الإصدار:
-                  <strong class="js-version-text" dir="ltr">v1.6.3</strong>
+                  <strong class="js-version-text" dir="ltr">v1.6.4</strong>
                 </span>
                 <span class="meta-sep"></span>
                 <span class="meta-chip">
@@ -1489,59 +1845,95 @@
             </div>
           </div>
 
-          <!-- Live Interactive Phone Preview -->
+          <!-- Fixed-Height Interactive Sada Phone Simulator -->
           <div class="phone-stage reveal visible">
-            <div class="phone-frame" aria-label="معاينة تفاعلية لواجهة تطبيق صدى">
+            <div class="phone-frame" aria-label="معاينة تفاعلية كاملة لتطبيق صدى">
               <div class="phone-screen">
-                <div class="phone-notch" aria-hidden="true"></div>
-
-                <div class="mock-topbar">
-                  <div class="mock-title-wrap">
-                    <img src="icon.png" alt="" class="mock-app-icon" width="28" height="28" />
-                    <span class="mock-title">صدى</span>
+                <div class="phone-top-chrome">
+                  <div class="phone-notch" aria-hidden="true"></div>
+                  <div class="mock-topbar">
+                    <div class="mock-title-wrap">
+                      <img src="icon.png" alt="" class="mock-app-icon" width="28" height="28" draggable="false" />
+                      <span class="mock-title" id="mock-screen-title">عالم القرآن</span>
+                    </div>
+                    <span class="mock-theme-tag" id="mock-theme-name">الأسود الكلاسيكي</span>
                   </div>
-                  <span class="mock-theme-tag" id="mock-theme-name">الأسود الكلاسيكي</span>
                 </div>
 
-                <div class="mock-world-tabs" role="tablist" aria-label="عوالم تطبيق صدى">
-                  <button type="button" class="mock-world-btn active" data-world="quran" role="tab" aria-selected="true">القرآن</button>
-                  <button type="button" class="mock-world-btn" data-world="ytmusic" role="tab" aria-selected="false">ميوزك</button>
-                  <button type="button" class="mock-world-btn" data-world="local" role="tab" aria-selected="false">الصوتيات</button>
-                </div>
+                <!-- Scrollable Inner Content Area (Fixed parent -> Zero Layout Shift) -->
+                <div class="mock-viewport" id="mock-viewport"></div>
 
-                <div class="mock-content" id="mock-world-content">
-                  <!-- Populated dynamically by JS for live tab switching -->
-                </div>
-
-                <div class="mock-miniplayer">
-                  <div class="eq-bars" id="mock-eq">
-                    <span></span><span></span><span></span>
+                <!-- Authentic Floating Bottom Dock: MiniPlayer + LiquidGlassNavBar -->
+                <div class="phone-bottom-dock">
+                  <div class="mock-miniplayer">
+                    <div class="eq-bars" id="mock-eq">
+                      <span></span><span></span><span></span>
+                    </div>
+                    <div class="mock-track-info">
+                      <div class="mock-track-title" id="mock-now-title">سورة الكهف — مشاري العفاسي</div>
+                      <div class="mock-track-artist" id="mock-now-sub">عالم القرآن • جودة نقية</div>
+                    </div>
+                    <div class="mock-mini-controls">
+                      <button type="button" class="mock-play-btn pressable" id="mock-play-toggle" aria-label="تشغيل أو إيقاف المعاينة">
+                        <svg id="mock-play-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <rect x="6" y="5" width="4" height="14" rx="1.5"/>
+                          <rect x="14" y="5" width="4" height="14" rx="1.5"/>
+                        </svg>
+                      </button>
+                      <button type="button" class="mock-next-btn pressable" id="mock-next-track" aria-label="المقطع التالي">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M6 18l8.5-6L6 6v12zm10-12v12h2V6h-2z"/>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="mock-mini-progress" aria-hidden="true">
+                      <div class="mock-mini-progress-fill" id="mock-progress-fill"></div>
+                    </div>
                   </div>
-                  <div class="mock-track-info">
-                    <div class="mock-track-title" id="mock-now-title">سورة الكهف — مشاري العفاسي</div>
-                    <div class="mock-track-artist" id="mock-now-sub">عالم القرآن • جودة نقية</div>
-                  </div>
-                  <button type="button" class="mock-play-btn" id="mock-play-toggle" aria-label="تشغيل أو إيقاف المعاينة">
-                    <svg id="mock-play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <rect x="6" y="5" width="4" height="14" rx="1.5"/>
-                      <rect x="14" y="5" width="4" height="14" rx="1.5"/>
-                    </svg>
-                  </button>
-                </div>
 
-                <div class="mock-glass-nav" aria-hidden="true">
-                  <span class="mock-nav-dot active">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-                  </span>
-                  <span class="mock-nav-dot">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                  </span>
-                  <span class="mock-nav-dot">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-                  </span>
-                  <span class="mock-nav-dot">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                  </span>
+                  <!-- 5-Tab Liquid Glass Bottom Navigation Bar with Sliding Droplet -->
+                  <div class="mock-liquid-nav" id="mock-liquid-nav" role="tablist" aria-label="شريط التنقل السفلي الزجاجي لتطبيق صدى">
+                    <div class="mock-nav-slider" id="mock-nav-slider" aria-hidden="true"></div>
+
+                    <button type="button" class="mock-nav-btn pressable active" data-tab="quran" data-slot="0" role="tab" aria-selected="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>
+                      </svg>
+                      <span>القرآن</span>
+                    </button>
+
+                    <button type="button" class="mock-nav-btn pressable" data-tab="ytmusic" data-slot="1" role="tab" aria-selected="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/>
+                      </svg>
+                      <span>ميوزك</span>
+                    </button>
+
+                    <button type="button" class="mock-nav-btn pressable" data-tab="local" data-slot="2" role="tab" aria-selected="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                      </svg>
+                      <span>الصوتيات</span>
+                    </button>
+
+                    <button type="button" class="mock-nav-btn pressable" data-tab="search" data-slot="3" role="tab" aria-selected="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-3.5-3.5"/>
+                      </svg>
+                      <span>بحث</span>
+                    </button>
+
+                    <button type="button" class="mock-nav-btn pressable" data-tab="settings" data-slot="4" role="tab" aria-selected="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/>
+                      </svg>
+                      <span>الإعدادات</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1550,20 +1942,20 @@
       </div>
     </section>
 
-    <!-- FEATURES SECTION -->
+    <!-- FEATURES SECTION WITH INTERACTIVE ACCORDION TAGS -->
     <section class="section" id="features">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-eyebrow">كل ما تحتاجه في تطبيق واحد</span>
           <h2 class="section-title">أربعة عوالم متكاملة، بواجهة واحدة ناعمة</h2>
           <p class="section-desc">
-            صُمم «صدى» ليكون سريعاً، خالياً من الإعلانات والتعقيد، ويلبي كل احتياجاتك الصوتية اليومية بأعلى جودة.
+            اضغط على أي وسم أسفل البطاقات لاكتشاف التفاصيل الدقيقة لكل ميزة داخل «صدى».
           </p>
         </div>
 
         <div class="features-grid">
           <!-- Card 1: Quran -->
-          <article class="glass-card feature-card reveal">
+          <article class="glass-card feature-card reveal" data-feature-card="quran">
             <div class="feature-icon icon-quran" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>
@@ -1572,18 +1964,41 @@
             </div>
             <h3 class="feature-title">القرآن الكريم والتحفيظ والتفسير</h3>
             <p class="feature-text">
-              مصحف شريف كامل بأنماط قراءة مريحة للعين، أدوات تحفيظ وتكرار للآيات، تفسير نصي وصوتي فوري، ومكتبة واسعة من القراء وإذاعات القرآن المباشرة مع التحميل أوفلاين.
+              مصحف شريف كامل بأنماط قراءة مريحة للعين، أدوات تحفيظ وتكرار للآيات، تفسير نصي وصوتي فوري، ومكتبة واسعة من القراء وإذاعات القرآن المباشرة.
             </p>
-            <div class="feature-tags">
-              <span class="feature-tag">المصحف الشريف</span>
-              <span class="feature-tag">تفسير نصي وصوتي</span>
-              <span class="feature-tag">التحفيظ والتكرار</span>
-              <span class="feature-tag">إذاعات مباشرة</span>
+            <div class="feature-hint">اضغط على أي ميزة لمعرفة التفاصيل:</div>
+            <div class="feature-tags" role="group" aria-label="مميزات عالم القرآن الكريم">
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_mushaf" aria-expanded="false">
+                <span class="tag-dot"></span><span>المصحف الشريف</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_tafsir" aria-expanded="false">
+                <span class="tag-dot"></span><span>تفسير نصي وصوتي</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_hifz" aria-expanded="false">
+                <span class="tag-dot"></span><span>التحفيظ والتكرار</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_radios" aria-expanded="false">
+                <span class="tag-dot"></span><span>إذاعات مباشرة</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_offline" aria-expanded="false">
+                <span class="tag-dot"></span><span>تحميل أوفلاين</span>
+              </button>
+            </div>
+            <div class="feature-detail-wrap" aria-live="polite">
+              <div class="feature-detail-inner">
+                <div class="feature-detail-box">
+                  <div class="feature-detail-head">
+                    <span class="feature-detail-title"></span>
+                    <button type="button" class="feature-detail-close pressable" aria-label="إغلاق الشرح">إغلاق</button>
+                  </div>
+                  <p class="feature-detail-body"></p>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- Card 2: Podcasts & YouTube Music -->
-          <article class="glass-card feature-card reveal">
+          <article class="glass-card feature-card reveal" data-feature-card="ytmusic">
             <div class="feature-icon icon-yt" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 18.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z"/>
@@ -1593,18 +2008,38 @@
             </div>
             <h3 class="feature-title">البودكاست ويوتيوب ميوزك</h3>
             <p class="feature-text">
-              استمع للبودكاست العربي المصنّف، المحاضرات والكتب الصوتية، والأغاني بدون إعلانات وفي الخلفية، مع تنزيل أوفلاين، واختيار القسم الافتراضي، ومزامنة اختيارية آمنة لحسابك.
+              استمع للبودكاست العربي المصنّف، المحاضرات والكتب الصوتية، والأغاني بدون إعلانات وفي الخلفية، مع تنزيل أوفلاين ومزامنة اختيارية آمنة لحسابك.
             </p>
-            <div class="feature-tags">
-              <span class="feature-tag">بودكاست ومحاضرات</span>
-              <span class="feature-tag">تحميل أوفلاين</span>
-              <span class="feature-tag">مزامنة الحساب</span>
-              <span class="feature-tag">بدون إعلانات</span>
+            <div class="feature-hint">اضغط على أي ميزة لمعرفة التفاصيل:</div>
+            <div class="feature-tags" role="group" aria-label="مميزات البودكاست ويوتيوب ميوزك">
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="yt_podcasts" aria-expanded="false">
+                <span class="tag-dot"></span><span>بودكاست ومحاضرات</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="yt_offline" aria-expanded="false">
+                <span class="tag-dot"></span><span>تحميل أوفلاين</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="yt_sync" aria-expanded="false">
+                <span class="tag-dot"></span><span>مزامنة الحساب</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="yt_adfree" aria-expanded="false">
+                <span class="tag-dot"></span><span>بدون إعلانات</span>
+              </button>
+            </div>
+            <div class="feature-detail-wrap" aria-live="polite">
+              <div class="feature-detail-inner">
+                <div class="feature-detail-box">
+                  <div class="feature-detail-head">
+                    <span class="feature-detail-title"></span>
+                    <button type="button" class="feature-detail-close pressable" aria-label="إغلاق الشرح">إغلاق</button>
+                  </div>
+                  <p class="feature-detail-body"></p>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- Card 3: Local Audio Player -->
-          <article class="glass-card feature-card reveal">
+          <article class="glass-card feature-card reveal" data-feature-card="local">
             <div class="feature-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 18V5l12-2v13"/>
@@ -1614,18 +2049,41 @@
             </div>
             <h3 class="feature-title">مشغل صوتيات محلي متكامل</h3>
             <p class="feature-text">
-              تنظيم ذكي لملفات الجهاز والمجلدات وقوائم التشغيل، مع معادل صوتي وتضخيم باس، تداخل سلس بين المقاطع (Crossfade)، تخطي الصمت، كلمات الأغاني، ومؤقت نوم وويدجت زجاجي.
+              تنظيم ذكي لملفات الجهاز والمجلدات وقوائم التشغيل، مع معادل صوتي احترافي، تداخل سلس بين المقاطع، تخطي الصمت، كلمات الأغاني، وويدجت زجاجي.
             </p>
-            <div class="feature-tags">
-              <span class="feature-tag">معادل صوتي EQ</span>
-              <span class="feature-tag">Crossfade</span>
-              <span class="feature-tag">تخطي الصمت</span>
-              <span class="feature-tag">ويدجت زجاجي</span>
+            <div class="feature-hint">اضغط على أي ميزة لمعرفة التفاصيل:</div>
+            <div class="feature-tags" role="group" aria-label="مميزات مشغل الصوتيات المحلي">
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="local_eq" aria-expanded="false">
+                <span class="tag-dot"></span><span>معادل صوتي EQ</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="local_crossfade" aria-expanded="false">
+                <span class="tag-dot"></span><span>Crossfade</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="local_silence" aria-expanded="false">
+                <span class="tag-dot"></span><span>تخطي الصمت</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="local_lyrics" aria-expanded="false">
+                <span class="tag-dot"></span><span>كلمات الأغاني</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="local_widget" aria-expanded="false">
+                <span class="tag-dot"></span><span>ويدجت زجاجي</span>
+              </button>
+            </div>
+            <div class="feature-detail-wrap" aria-live="polite">
+              <div class="feature-detail-inner">
+                <div class="feature-detail-box">
+                  <div class="feature-detail-head">
+                    <span class="feature-detail-title"></span>
+                    <button type="button" class="feature-detail-close pressable" aria-label="إغلاق الشرح">إغلاق</button>
+                  </div>
+                  <p class="feature-detail-body"></p>
+                </div>
+              </div>
             </div>
           </article>
 
           <!-- Card 4: Themes & Lite Mode -->
-          <article class="glass-card feature-card reveal">
+          <article class="glass-card feature-card reveal" data-feature-card="themes">
             <div class="feature-icon icon-gold" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
@@ -1633,13 +2091,33 @@
             </div>
             <h3 class="feature-title">4 ثيمات فاخرة ووضع الأداء الخفيف</h3>
             <p class="feature-text">
-              بدّل لحظياً بين الأسود OLED الكلاسيكي، الأخضر الزمردي، الأزرق الليلي، والنهاري الدافئ. ومع «وضع الأداء الخفيف» يعمل التطبيق بسلاسة 60fps وتوفير فائق للبطارية على كل الهواتف.
+              بدّل لحظياً بين الأسود OLED الكلاسيكي، الأخضر الزمردي، الأزرق الليلي، والنهاري الدافئ، مع وضع أداء خفيف للأجهزة الضعيفة وتوفير البطارية.
             </p>
-            <div class="feature-tags">
-              <span class="feature-tag">Liquid Glass</span>
-              <span class="feature-tag">4 ثيمات أصلية</span>
-              <span class="feature-tag">وضع الأداء الخفيف</span>
-              <span class="feature-tag">سلاسة 60fps</span>
+            <div class="feature-hint">اضغط على أي ميزة لمعرفة التفاصيل:</div>
+            <div class="feature-tags" role="group" aria-label="مميزات الثيمات والأداء">
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="ui_glass" aria-expanded="false">
+                <span class="tag-dot"></span><span>Liquid Glass</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="ui_themes" aria-expanded="false">
+                <span class="tag-dot"></span><span>4 ثيمات أصلية</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="ui_lite" aria-expanded="false">
+                <span class="tag-dot"></span><span>وضع الأداء الخفيف</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="ui_fps" aria-expanded="false">
+                <span class="tag-dot"></span><span>سلاسة 60fps</span>
+              </button>
+            </div>
+            <div class="feature-detail-wrap" aria-live="polite">
+              <div class="feature-detail-inner">
+                <div class="feature-detail-box">
+                  <div class="feature-detail-head">
+                    <span class="feature-detail-title"></span>
+                    <button type="button" class="feature-detail-close pressable" aria-label="إغلاق الشرح">إغلاق</button>
+                  </div>
+                  <p class="feature-detail-body"></p>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -1658,8 +2136,7 @@
         </div>
 
         <div class="themes-grid reveal">
-          <!-- Theme 1: OLED -->
-          <button type="button" class="theme-preview-card active" data-theme-target="oled">
+          <button type="button" class="theme-preview-card pressable active" data-theme-target="oled">
             <div class="mini-ui" style="background:#000000; border:1px solid rgba(255,255,255,0.22);">
               <div class="mini-ui-row" style="background:#161618; border:1px solid rgba(255,255,255,0.12);">
                 <span class="mini-ui-dot" style="background:#6F92FF;"></span>
@@ -1680,8 +2157,7 @@
             <div class="theme-card-sub">OLED أسود خالص (الافتراضي)</div>
           </button>
 
-          <!-- Theme 2: Deep Emerald -->
-          <button type="button" class="theme-preview-card" data-theme-target="emerald">
+          <button type="button" class="theme-preview-card pressable" data-theme-target="emerald">
             <div class="mini-ui" style="background:#071410; border:1px solid rgba(229,193,88,0.32);">
               <div class="mini-ui-row" style="background:#0E221B; border:1px solid rgba(229,193,88,0.18);">
                 <span class="mini-ui-dot" style="background:#E5C158;"></span>
@@ -1702,8 +2178,7 @@
             <div class="theme-card-sub">زمردي داكن بلمسات ذهبية</div>
           </button>
 
-          <!-- Theme 3: Midnight Navy -->
-          <button type="button" class="theme-preview-card" data-theme-target="navy">
+          <button type="button" class="theme-preview-card pressable" data-theme-target="navy">
             <div class="mini-ui" style="background:#0B1221; border:1px solid rgba(125,211,252,0.32);">
               <div class="mini-ui-row" style="background:#141E33; border:1px solid rgba(125,211,252,0.18);">
                 <span class="mini-ui-dot" style="background:#7DD3FC;"></span>
@@ -1724,8 +2199,7 @@
             <div class="theme-card-sub">كحلي عميق بلمسات سماوية</div>
           </button>
 
-          <!-- Theme 4: Warm Cream -->
-          <button type="button" class="theme-preview-card" data-theme-target="cream">
+          <button type="button" class="theme-preview-card pressable" data-theme-target="cream">
             <div class="mini-ui" style="background:#F6F4EE; border:1px solid rgba(26,26,26,0.18);">
               <div class="mini-ui-row" style="background:#FFFFFF; border:1px solid rgba(26,26,26,0.10);">
                 <span class="mini-ui-dot" style="background:#2B59C3;"></span>
@@ -1755,7 +2229,7 @@
           </div>
           <button
             type="button"
-            class="switch-btn"
+            class="switch-btn pressable"
             id="lite-mode-switch"
             role="switch"
             aria-checked="false"
@@ -1810,7 +2284,7 @@
     <section class="section">
       <div class="container">
         <div class="glass-card final-cta reveal">
-          <img src="icon.png" alt="أيقونة صدى" class="final-cta-icon" width="68" height="68" />
+          <img src="icon.png" alt="أيقونة صدى" class="final-cta-icon" width="68" height="68" draggable="false" />
           <h2>جاهز لتجربة صوتية مختلفة كلياً؟</h2>
           <p>
             انضم الآن وحمّل أحدث إصدار من تطبيق «صدى» مباشرة على هاتفك الأندرويد.
@@ -1819,13 +2293,13 @@
             <div class="cta-row" style="justify-content:center;">
               <a
                 href="https://github.com/ABDO-A-E/sada/releases/latest/download/Sada.apk"
-                class="btn-primary js-download-link"
+                class="btn-primary pressable js-download-link"
                 rel="noopener"
               >
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
                 </svg>
-                <span>تحميل أحدث إصدار (<span class="js-version-text">v1.6.3</span>)</span>
+                <span>تحميل أحدث إصدار (<span class="js-version-text" dir="ltr">v1.6.4</span>)</span>
               </a>
             </div>
             <div class="release-meta">
@@ -1842,12 +2316,12 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-links">
-        <a href="https://github.com/ABDO-A-E/sada/releases" target="_blank" rel="noopener">جميع الإصدارات على GitHub</a>
-        <a href="#features">المميزات</a>
-        <a href="#themes">الثيمات</a>
-        <a href="#install">التثبيت</a>
+        <a href="https://github.com/ABDO-A-E/sada/releases" target="_blank" rel="noopener" class="pressable">جميع الإصدارات على GitHub</a>
+        <a href="#features" class="pressable">المميزات</a>
+        <a href="#themes" class="pressable">الثيمات</a>
+        <a href="#install" class="pressable">التثبيت</a>
       </div>
-      <p>تطبيق صدى (Sada Audio Player) — الإصدار <span class="js-version-text">v1.6.3</span></p>
+      <p>تطبيق صدى (Sada Audio Player) — الإصدار <span class="js-version-text" dir="ltr">v1.6.4</span></p>
     </div>
   </footer>
 
@@ -1856,7 +2330,23 @@
       "use strict";
 
       /* =====================================================================
-         1. LIVE 4-THEME SWITCHER + META THEME-COLOR SYNC
+         1. SAFE HAPTIC FEEDBACK HELPER
+         ===================================================================== */
+      function triggerHaptic(ms) {
+        var duration = typeof ms === "number" ? ms : 12;
+        try {
+          if (navigator && typeof navigator.vibrate === "function") {
+            navigator.vibrate(duration);
+          }
+        } catch (_) {}
+      }
+
+      document.querySelectorAll(".js-download-link, .btn-secondary").forEach(function (el) {
+        el.addEventListener("click", function () { triggerHaptic(14); });
+      });
+
+      /* =====================================================================
+         2. LIVE 4-THEME SWITCHER + META THEME-COLOR SYNC
          ===================================================================== */
       var THEME_META = {
         oled:    { color: "#000000", label: "الأسود الكلاسيكي" },
@@ -1891,6 +2381,7 @@
 
       themeTriggers.forEach(function (btn) {
         btn.addEventListener("click", function () {
+          triggerHaptic(12);
           applyTheme(btn.getAttribute("data-theme-target"), true);
         });
       });
@@ -1903,11 +2394,12 @@
       } catch (_) {}
 
       /* =====================================================================
-         2. LITE PERFORMANCE MODE LIVE PREVIEW TOGGLE
+         3. LITE PERFORMANCE MODE LIVE PREVIEW TOGGLE
          ===================================================================== */
       var liteSwitch = document.getElementById("lite-mode-switch");
       if (liteSwitch) {
         liteSwitch.addEventListener("click", function () {
+          triggerHaptic(14);
           var next = liteSwitch.getAttribute("aria-checked") !== "true";
           liteSwitch.setAttribute("aria-checked", next ? "true" : "false");
           root.setAttribute("data-lite", next ? "true" : "false");
@@ -1915,111 +2407,452 @@
       }
 
       /* =====================================================================
-         3. INTERACTIVE PHONE MOCKUP WORLDS + MINI-PLAYER PLAY/PAUSE
+         4. FULL INTERACTIVE SADA PHONE SIMULATOR (5 SCREENS + LIQUID GLASS NAV)
          ===================================================================== */
-      var WORLD_DATA = {
-        quran: {
-          eyebrow: "عالم القرآن والمصحف",
-          heading: "المصحف الشريف • التفسير والتحفيظ",
-          sub: "تكرار الآيات، تفسير صوتي ونصي، وإذاعات مباشرة",
-          nowTitle: "سورة الكهف — مشاري العفاسي",
-          nowSub: "عالم القرآن • جودة نقية",
-          items: [
-            { icon: "📖", title: "سورة البقرة", sub: "عبدالباسط عبدالصمد • مجوّد", offline: true },
-            { icon: "🕌", title: "إذاعة القرآن الكريم", sub: "بث مباشر 24 ساعة • القاهرة", offline: false },
-            { icon: "✨", title: "التفسير الميسّر الصوتي", sub: "جزء عمّ • وضع التحفيظ", offline: true }
-          ]
+      var TRACKS_DB = [
+        { id: "q1", world: "quran",   icon: "📖", title: "سورة الكهف — مشاري العفاسي",     sub: "عالم القرآن • جودة نقية",          offline: true,  live: false },
+        { id: "q2", world: "quran",   icon: "📖", title: "سورة البقرة — عبدالباسط مجوّد",  sub: "عالم القرآن • المصحف المجوّد",     offline: true,  live: false },
+        { id: "q3", world: "quran",   icon: "📻", title: "إذاعة القرآن الكريم — القاهرة",  sub: "بث مباشر متواصل 24 ساعة",          offline: false, live: true  },
+        { id: "q4", world: "quran",   icon: "✨", title: "التفسير الميسّر الصوتي",          sub: "جزء عمّ • وضع التحفيظ والتكرار",   offline: true,  live: false },
+
+        { id: "y1", world: "ytmusic", icon: "🎙️", title: "بودكاست فنجان — حلقة مختارة",   sub: "أعمال وتطوير ذات • 52 دقيقة",      offline: true,  live: false },
+        { id: "y2", world: "ytmusic", icon: "🎙️", title: "بودكاست وعي والسيرة النبوية",    sub: "ديني وسيرة • 48 دقيقة",            offline: true,  live: false },
+        { id: "y3", world: "ytmusic", icon: "🎧", title: "دروس السيرة وكتب صوتية كاملة",  sub: "صوتيات ومحاضرات • 36 دقيقة",       offline: false, live: false },
+        { id: "y4", world: "ytmusic", icon: "❤️", title: "الأغاني التي أعجبتك (حسابك)",   sub: "متزامنة مع حساب YouTube Music",    offline: true,  live: false },
+
+        { id: "l1", world: "local",   icon: "🎵", title: "محاضرات التزكية المختارة",       sub: "المجلدات المحلية • تخطي الصمت",     offline: true,  live: false },
+        { id: "l2", world: "local",   icon: "🎚️", title: "ملف صوتي هادئ للتركيز",         sub: "المكتبة المحلية • Crossfade 3ث",   offline: true,  live: false },
+        { id: "l3", world: "local",   icon: "🌙", title: "ملخص كتاب صوتي مسموع",           sub: "السرعة 1.25x • مؤقت النوم",        offline: true,  live: false }
+      ];
+
+      var SCREEN_TITLES = {
+        quran:    "عالم القرآن",
+        ytmusic:  "يوتيوب ميوزك",
+        local:    "الصوتيات المحلية",
+        search:   "البحث السريع",
+        settings: "الإعدادات والمعادل"
+      };
+
+      var activeTab = "quran";
+      var activeTrackId = "q1";
+      var isPlaying = true;
+      var activeSearchFilter = "all";
+      var simSettings = {
+        eq: true,
+        crossfade: true,
+        skipSilence: false,
+        readingMode: "dark" // dark | paper | night
+      };
+      var progressVal = 46;
+
+      var mockViewport = document.getElementById("mock-viewport");
+      var mockScreenTitle = document.getElementById("mock-screen-title");
+      var mockNowTitle = document.getElementById("mock-now-title");
+      var mockNowSub = document.getElementById("mock-now-sub");
+      var mockEq = document.getElementById("mock-eq");
+      var mockPlayBtn = document.getElementById("mock-play-toggle");
+      var mockPlayIcon = document.getElementById("mock-play-icon");
+      var mockNextBtn = document.getElementById("mock-next-track");
+      var mockProgressFill = document.getElementById("mock-progress-fill");
+      var mockLiquidNav = document.getElementById("mock-liquid-nav");
+      var mockNavSlider = document.getElementById("mock-nav-slider");
+      var mockNavBtns = document.querySelectorAll(".mock-nav-btn");
+
+      function getTrackById(id) {
+        return TRACKS_DB.find(function (t) { return t.id === id; }) || TRACKS_DB[0];
+      }
+
+      function updateMiniPlayer() {
+        var tr = getTrackById(activeTrackId);
+        if (mockNowTitle) mockNowTitle.textContent = tr.title;
+        if (mockNowSub) {
+          if (tr.live) {
+            mockNowSub.innerHTML = '<span class="mock-live-pill">مباشر • LIVE</span>' + tr.sub;
+          } else {
+            mockNowSub.textContent = tr.sub;
+          }
+        }
+        if (mockEq) mockEq.classList.toggle("paused", !isPlaying);
+        if (mockPlayIcon) {
+          mockPlayIcon.innerHTML = isPlaying
+            ? '<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>'
+            : '<path d="M8 5v14l11-7z"/>';
+        }
+        if (mockProgressFill) {
+          mockProgressFill.style.width = (tr.live ? 100 : progressVal) + "%";
+        }
+      }
+
+      function selectTrack(trackId) {
+        activeTrackId = trackId;
+        isPlaying = true;
+        progressVal = 24 + Math.floor(Math.random() * 52);
+        updateMiniPlayer();
+        // Highlight currently playing track in viewport
+        if (mockViewport) {
+          mockViewport.querySelectorAll(".mock-track").forEach(function (row) {
+            row.classList.toggle("is-playing", row.getAttribute("data-track-id") === activeTrackId);
+          });
+        }
+      }
+
+      function renderTrackRows(tracks) {
+        return '<div class="mock-track-list">' + tracks.map(function (t) {
+          var playingClass = t.id === activeTrackId ? " is-playing" : "";
+          var badge = t.live
+            ? '<span class="mock-badge-live">مباشر</span>'
+            : (t.offline ? '<span class="mock-badge-offline">أوفلاين</span>' : "");
+          return (
+            '<button type="button" class="mock-track pressable' + playingClass + '" data-track-id="' + t.id + '">' +
+              '<div class="mock-track-art" aria-hidden="true">' + t.icon + '</div>' +
+              '<div class="mock-track-info">' +
+                '<div class="mock-track-title">' + t.title + '</div>' +
+                '<div class="mock-track-artist">' + t.sub + '</div>' +
+              '</div>' +
+              badge +
+            '</button>'
+          );
+        }).join("") + '</div>';
+      }
+
+      function renderMockScreen(tabKey) {
+        if (!mockViewport) return;
+        activeTab = tabKey;
+        if (mockScreenTitle) mockScreenTitle.textContent = SCREEN_TITLES[tabKey] || "صدى";
+
+        var html = "";
+        if (tabKey === "quran") {
+          var qTracks = TRACKS_DB.filter(function (t) { return t.world === "quran"; });
+          html =
+            '<div class="mock-screen-pane">' +
+              '<div class="mock-hero-card">' +
+                '<div class="mock-hero-eyebrow">المصحف الشريف • التحفيظ والتفسير</div>' +
+                '<div class="mock-hero-heading">اضغط على أي سورة أو إذاعة للتجربة</div>' +
+                '<div class="mock-hero-sub">تفسير نصي وصوتي • تكرار الآيات • تحميل أوفلاين</div>' +
+              '</div>' +
+              '<div class="mock-section-label"><span>تلاوات وإذاعات مختارة</span><span>4 عناصر</span></div>' +
+              renderTrackRows(qTracks) +
+            '</div>';
+        } else if (tabKey === "ytmusic") {
+          var yTracks = TRACKS_DB.filter(function (t) { return t.world === "ytmusic"; });
+          html =
+            '<div class="mock-screen-pane">' +
+              '<div class="mock-hero-card">' +
+                '<div class="mock-hero-eyebrow">يوتيوب ميوزك والبودكاست</div>' +
+                '<div class="mock-hero-heading">بودكاست عربي، محاضرات، وموسيقى</div>' +
+                '<div class="mock-hero-sub">بدون إعلانات • تحميل أوفلاين • مزامنة حسابك</div>' +
+              '</div>' +
+              '<div class="mock-section-label"><span>استكشف ومكتبتي</span><span>4 عناصر</span></div>' +
+              renderTrackRows(yTracks) +
+            '</div>';
+        } else if (tabKey === "local") {
+          var lTracks = TRACKS_DB.filter(function (t) { return t.world === "local"; });
+          html =
+            '<div class="mock-screen-pane">' +
+              '<div class="mock-hero-card">' +
+                '<div class="mock-hero-eyebrow">مشغل الصوتيات المحلي • Media3</div>' +
+                '<div class="mock-hero-heading">ملفات جهازك ومجلداتك بأعلى نقاء</div>' +
+                '<div class="mock-hero-sub">معادل EQ • Crossfade • تخطي الصمت • كلمات LRC</div>' +
+              '</div>' +
+              '<div class="mock-section-label"><span>مكتبة الجهاز (أوفلاين)</span><span>3 عناصر</span></div>' +
+              renderTrackRows(lTracks) +
+            '</div>';
+        } else if (tabKey === "search") {
+          var filtered = activeSearchFilter === "all"
+            ? TRACKS_DB.slice(0, 6)
+            : TRACKS_DB.filter(function (t) { return t.world === activeSearchFilter; });
+          var chips = [
+            { k: "all",     l: "الكل" },
+            { k: "quran",   l: "القرآن" },
+            { k: "ytmusic", l: "بودكاست وميوزك" },
+            { k: "local",   l: "محلي" }
+          ].map(function (c) {
+            return '<button type="button" class="mock-chip pressable' + (activeSearchFilter === c.k ? ' active' : '') + '" data-search-filter="' + c.k + '">' + c.l + '</button>';
+          }).join("");
+
+          html =
+            '<div class="mock-screen-pane">' +
+              '<div class="mock-hero-card">' +
+                '<div class="mock-hero-eyebrow">بحث فوري شامل</div>' +
+                '<div class="mock-hero-heading">تصفية سريعة عبر جميع العوالم</div>' +
+                '<div class="mock-chip-row" style="margin-top:4px;">' + chips + '</div>' +
+              '</div>' +
+              '<div class="mock-section-label"><span>نتائج جاهزة للتشغيل</span><span>' + filtered.length + '</span></div>' +
+              renderTrackRows(filtered) +
+            '</div>';
+        } else if (tabKey === "settings") {
+          var eqHeights = simSettings.eq ? [68, 86, 54, 78, 92] : [26, 26, 26, 26, 26];
+          var hzLabels = ["60Hz", "230Hz", "910Hz", "3.6k", "14k"];
+          var eqBarsHtml = eqHeights.map(function (h, idx) {
+            return '<div class="mock-eq-col">' +
+              '<div class="mock-eq-bar" style="height:' + h + '%; opacity:' + (simSettings.eq ? '1' : '0.35') + ';"></div>' +
+              '<span class="mock-eq-hz">' + hzLabels[idx] + '</span>' +
+            '</div>';
+          }).join("");
+
+          var readModes = [
+            { k: "dark",  l: "داكن" },
+            { k: "paper", l: "ورقي" },
+            { k: "night", l: "ليلي" }
+          ].map(function (m) {
+            return '<button type="button" class="mock-chip pressable' + (simSettings.readingMode === m.k ? ' active' : '') + '" data-read-mode="' + m.k + '">' + m.l + '</button>';
+          }).join("");
+
+          html =
+            '<div class="mock-screen-pane">' +
+              '<div class="mock-setting-card">' +
+                '<button type="button" class="mock-setting-row pressable" data-sim-toggle="eq">' +
+                  '<div><div class="mock-setting-title">المعادل الصوتي (EQ) + Bass</div><div class="mock-setting-sub">' + (simSettings.eq ? 'مفعّل • 5 نطاقات صوتية' : 'معطّل • صوت قياسي') + '</div></div>' +
+                  '<span class="mini-switch' + (simSettings.eq ? ' on' : '') + '"></span>' +
+                '</button>' +
+                '<div class="mock-eq-visual">' + eqBarsHtml + '</div>' +
+              '</div>' +
+              '<div class="mock-setting-card">' +
+                '<button type="button" class="mock-setting-row pressable" data-sim-toggle="crossfade">' +
+                  '<div><div class="mock-setting-title">تداخل المقاطع (Crossfade)</div><div class="mock-setting-sub">' + (simSettings.crossfade ? 'مفعّل • انتقال سلس 3 ثوانٍ' : 'معطّل') + '</div></div>' +
+                  '<span class="mini-switch' + (simSettings.crossfade ? ' on' : '') + '"></span>' +
+                '</button>' +
+                '<button type="button" class="mock-setting-row pressable" data-sim-toggle="skipSilence">' +
+                  '<div><div class="mock-setting-title">تخطي الصمت التلقائي</div><div class="mock-setting-sub">' + (simSettings.skipSilence ? 'مفعّل • مثالي للمحاضرات' : 'معطّل') + '</div></div>' +
+                  '<span class="mini-switch' + (simSettings.skipSilence ? ' on' : '') + '"></span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="mock-setting-card">' +
+                '<div class="mock-setting-row">' +
+                  '<div class="mock-setting-title">أنماط قراءة المصحف (Aa)</div>' +
+                  '<div class="mock-chip-row">' + readModes + '</div>' +
+                '</div>' +
+                '<div class="mock-mushaf-preview mode-' + simSettings.readingMode + '">' +
+                  '<div class="mock-mushaf-ayah">﴿ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾</div>' +
+                  '<div class="mock-mushaf-ref">سورة الشرح • معاينة نمط القراءة</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        }
+
+        mockViewport.innerHTML = html;
+        mockViewport.scrollTop = 0;
+        bindMockViewportInteractions();
+      }
+
+      function bindMockViewportInteractions() {
+        if (!mockViewport) return;
+
+        mockViewport.querySelectorAll(".mock-track").forEach(function (row) {
+          row.addEventListener("click", function () {
+            triggerHaptic(12);
+            selectTrack(row.getAttribute("data-track-id"));
+          });
+        });
+
+        mockViewport.querySelectorAll("[data-search-filter]").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            triggerHaptic(10);
+            activeSearchFilter = chip.getAttribute("data-search-filter");
+            renderMockScreen("search");
+          });
+        });
+
+        mockViewport.querySelectorAll("[data-sim-toggle]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            triggerHaptic(12);
+            var key = btn.getAttribute("data-sim-toggle");
+            if (key in simSettings) {
+              simSettings[key] = !simSettings[key];
+              renderMockScreen("settings");
+            }
+          });
+        });
+
+        mockViewport.querySelectorAll("[data-read-mode]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            triggerHaptic(10);
+            simSettings.readingMode = btn.getAttribute("data-read-mode");
+            renderMockScreen("settings");
+          });
+        });
+      }
+
+      function activateNavTab(tabKey, slotIndex, withElasticPulse) {
+        if (mockNavSlider) {
+          // RTL: slot 0 sits at right: 4px; moving left uses negative translateX (-slot * 100%)
+          mockNavSlider.style.transform = "translateX(" + (-slotIndex * 100) + "%)";
+        }
+        mockNavBtns.forEach(function (btn) {
+          var isSel = btn.getAttribute("data-tab") === tabKey;
+          btn.classList.toggle("active", isSel);
+          btn.setAttribute("aria-selected", isSel ? "true" : "false");
+        });
+        if (withElasticPulse && mockLiquidNav) {
+          mockLiquidNav.style.transform = "scale(1.018, 0.985)";
+          setTimeout(function () {
+            mockLiquidNav.style.transform = "scale(1, 1)";
+          }, 150);
+        }
+        renderMockScreen(tabKey);
+      }
+
+      mockNavBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          triggerHaptic(12);
+          var tabKey = btn.getAttribute("data-tab");
+          var slot = parseInt(btn.getAttribute("data-slot"), 10) || 0;
+          activateNavTab(tabKey, slot, true);
+        });
+      });
+
+      if (mockPlayBtn) {
+        mockPlayBtn.addEventListener("click", function () {
+          triggerHaptic(12);
+          isPlaying = !isPlaying;
+          updateMiniPlayer();
+        });
+      }
+
+      if (mockNextBtn) {
+        mockNextBtn.addEventListener("click", function () {
+          triggerHaptic(12);
+          var idx = TRACKS_DB.findIndex(function (t) { return t.id === activeTrackId; });
+          var next = TRACKS_DB[(idx + 1) % TRACKS_DB.length];
+          selectTrack(next.id);
+        });
+      }
+
+      // Initialize phone mockup cleanly
+      updateMiniPlayer();
+      activateNavTab("quran", 0, false);
+
+      /* =====================================================================
+         5. INTERACTIVE FEATURE TAG ACCORDIONS (ALL 4 FEATURE CARDS)
+         ===================================================================== */
+      var FEATURE_DETAILS = {
+        quran_mushaf: {
+          title: "المصحف الشريف الكامل",
+          body: "مصحف مرتّب بالسور والأجزاء مع 3 أنماط قراءة مستقلة (Aa: داكن، ورقي كريمي، ليلي) مريحة للعين، وحفظ تلقائي لآخر موضع قراءة والانتقال الفوري لأي سورة."
         },
-        ytmusic: {
-          eyebrow: "يوتيوب ميوزك والبودكاست",
-          heading: "بودكاست عربي • صوتيات وموسيقى",
-          sub: "بدون إعلانات • تحميل أوفلاين • مزامنة حسابك",
-          nowTitle: "بودكاست فنجان — حلقة مختارة",
-          nowSub: "يوتيوب ميوزك • تشغيل بالخلفية",
-          items: [
-            { icon: "🎙️", title: "بودكاست وعي والسيرة", sub: "ديني وسيرة • 48 دقيقة", offline: true },
-            { icon: "🎧", title: "دروس وكتب صوتية كاملة", sub: "صوتيات ومحاضرات", offline: false },
-            { icon: "❤️", title: "الأغاني التي أعجبتك", sub: "متزامنة مع حساب YouTube Music", offline: true }
-          ]
+        quran_tafsir: {
+          title: "التفسير النصي والصوتي",
+          body: "يتيح لك استعراض التفسير المكتوب الميسّر أو الاستماع إلى التفسير الصوتي البشري لكل آية مباشرة دون مغادرة المصحف، لتجمع بين التلاوة والفهم بسهولة."
         },
-        local: {
-          eyebrow: "مشغل الصوتيات المحلي",
-          heading: "مكتبتك المحلية بأعلى نقاء صوتي",
-          sub: "معادل EQ • Crossfade • تخطي الصمت",
-          nowTitle: "ملفاتك الصوتية — وضع EQ مفعّل",
-          nowSub: "المكتبة المحلية • أوفلاين 100%",
-          items: [
-            { icon: "🎵", title: "مجلد المحاضرات المفضلة", sub: "24 ملف صوتي • تخطي الصمت", offline: true },
-            { icon: "🎚️", title: "المعادل الصوتي + Bass Boost", sub: "تخصيص 5 نطاقات صوتية", offline: true },
-            { icon: "🌙", title: "مؤقت النوم الذكي", sub: "إيقاف تلقائي مع خفض تدريجي", offline: true }
-          ]
+        quran_hifz: {
+          title: "وضع التحفيظ والتكرار (A-B)",
+          body: "أداة تحفيظ متكاملة لتحديد مقطع من الآيات وتكراره تلقائياً بعدد المرات المطلوب مع التحكم المرن بسرعة التلاوة لتثبيت الحفظ والمراجعة اليومية."
+        },
+        quran_radios: {
+          title: "إذاعات القرآن المباشرة",
+          body: "بث مباشر على مدار الساعة لإذاعة القرآن الكريم من القاهرة وإذاعات القراء والرقية الشرعية والفتاوى بجودة مستقرة مع إمكانية حفظ إذاعاتك المفضلة."
+        },
+        quran_offline: {
+          title: "تحميل السور للعمل أوفلاين",
+          body: "حمّل أي سورة أو مصحف كامل لقارئك المفضل لتعمل معك في أي وقت بدون إنترنت تماماً، مع إبقاء ملفاتك المحلية مرتبة ومعزولة."
+        },
+        yt_podcasts: {
+          title: "بودكاست عربي ومحاضرات مصنّفة",
+          body: "أقسام جاهزة للبودكاست العربي (ديني وسيرة، أعمال وتطوير ذات، ثقافي وتاريخي) وقسم للصوتيات والكتب المسموعة، مع إمكانية اختيار القسم الافتراضي من الإعدادات."
+        },
+        yt_offline: {
+          title: "التحميل الأوفلاين المعزول",
+          body: "نزّل الحلقات والمحاضرات والمقاطع مع أغلفتها عالية الدقة في مجلد خاص داخل التطبيق للاستماع بدون إنترنت دون تلويث مجلد الموسيقى بجهازك."
+        },
+        yt_sync: {
+          title: "مزامنة اختيارية وآمنة لحساب YouTube Music",
+          body: "سجّل دخولك اختيارياً لمزامنة قوائم التشغيل والأغاني المعجب بها ❤️ مباشرة، وتُحفظ الجلسة محلياً على جهازك فقط، مع استمرار عمل التطبيق بالكامل للزوار."
+        },
+        yt_adfree: {
+          title: "تشغيل نقي بالخلفية وبدون إعلانات",
+          body: "استماع صوتي صافٍ بالخلفية وعند قفل الشاشة بدون أي إعلانات، مع خيار الجودة العالية (Opus/AAC) أو وضع توفير البيانات لتقليل استهلاك الباقة."
+        },
+        local_eq: {
+          title: "معادل صوتي احترافي (EQ) + Bass Boost",
+          body: "معادل صوتي بـ 5 نطاقات ترددية مع أوضاع جاهزة وتضخيم الباس (Bass Boost) وتعزيز مستوى الصوت (Loudness) لتخصيص النقاء حسب سماعتك."
+        },
+        local_crossfade: {
+          title: "تداخل المقاطع السلس (Crossfade)",
+          body: "يدمج نهاية المقطع الحالي ببداية المقطع التالي بتدرج صوتي ناعم قابل للتخصيص من 1 إلى 10 ثوانٍ لتجربة استماع متواصلة بدون انقطاع."
+        },
+        local_silence: {
+          title: "تخطي الصمت التلقائي",
+          body: "يتجاوز فترات السكون والفواصل الصامتة تلقائياً أثناء التشغيل — مثالي للمحاضرات الدروس الطويلة، التسجيلات، والكتب الصوتية لتوفير وقتك."
+        },
+        local_lyrics: {
+          title: "كلمات الأغاني (أوفلاين وأونلاين)",
+          body: "قراءة ملفات الكلمات المتزامنة (LRC) والكلمات المدمجة في الملف الصوتي أوفلاين دائماً، مع خيار التعرف على الكلمات أونلاين عند الطلب فقط."
+        },
+        local_widget: {
+          title: "ويدجت زجاجي للشاشة الرئيسية",
+          body: "ويدجت بتصميم Liquid Glass على الشاشة الرئيسية يتيح التحكم الفوري بالتشغيل والإيقاف والمقطع التالي والمفضلة دون الحاجة لفتح التطبيق."
+        },
+        ui_glass: {
+          title: "تصميم Liquid Glass الأصلي",
+          body: "شريط تنقل زجاجي عائم بتأثير الانكسار الضوئي الناعم وحواف لامعة مع حركة انتقال سلسة، يحافظ على وضوح الأيقونات والخط العربي بأعلى دقة."
+        },
+        ui_themes: {
+          title: "4 ثيمات متكاملة داخل التطبيق",
+          body: "بدّل بضغطة واحدة بين الأسود الكلاسيكي OLED، الأخضر الزمردي بلمسات ذهبية، الأزرق الليلي السماوي، والثيم النهاري الدافئ الكريمي."
+        },
+        ui_lite: {
+          title: "وضع الأداء الخفيف وتوفير البطارية",
+          body: "خيار ذكي يستبدل التمويه الزجاجي اللحظي الثقيل بأسطح شفافة خفيفة وتبسيط الأنيميشن لتقليل استهلاك البطارية وضمان استقرار تام على الأجهزة الضعيفة."
+        },
+        ui_fps: {
+          title: "سلاسة 60fps وبنية حديثة",
+          body: "مبني بالكامل بـ Kotlin وJetpack Compose وMedia3/ExoPlayer ليمنحك سرعة فتح فورية وتمرير ناعم وخفيف في كل شاشات التطبيق."
         }
       };
 
-      var worldContentEl = document.getElementById("mock-world-content");
-      var mockNowTitle = document.getElementById("mock-now-title");
-      var mockNowSub = document.getElementById("mock-now-sub");
-      var worldButtons = document.querySelectorAll(".mock-world-btn");
+      document.querySelectorAll("[data-feature-card]").forEach(function (card) {
+        var tagButtons = card.querySelectorAll(".feature-tag-btn");
+        var detailWrap = card.querySelector(".feature-detail-wrap");
+        var detailTitle = card.querySelector(".feature-detail-title");
+        var detailBody = card.querySelector(".feature-detail-body");
+        var closeBtn = card.querySelector(".feature-detail-close");
+        var activeKey = null;
 
-      function renderMockWorld(key) {
-        var data = WORLD_DATA[key] || WORLD_DATA.quran;
-        if (!worldContentEl) return;
+        function closeDetail() {
+          activeKey = null;
+          tagButtons.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-expanded", "false");
+          });
+          if (detailWrap) detailWrap.classList.remove("open");
+        }
 
-        var listHtml = data.items.map(function (item) {
-          return (
-            '<div class="mock-track">' +
-              '<div class="mock-track-art" aria-hidden="true">' + item.icon + '</div>' +
-              '<div class="mock-track-info">' +
-                '<div class="mock-track-title">' + item.title + '</div>' +
-                '<div class="mock-track-artist">' + item.sub + '</div>' +
-              '</div>' +
-              (item.offline ? '<span class="mock-badge-offline">أوفلاين</span>' : '') +
-            '</div>'
-          );
-        }).join("");
+        function openDetail(key, clickedBtn) {
+          var info = FEATURE_DETAILS[key];
+          if (!info) return;
+          activeKey = key;
+          tagButtons.forEach(function (b) {
+            var isMatch = b === clickedBtn;
+            b.classList.toggle("active", isMatch);
+            b.setAttribute("aria-expanded", isMatch ? "true" : "false");
+          });
+          if (detailTitle) detailTitle.textContent = info.title;
+          if (detailBody) detailBody.textContent = info.body;
+          if (detailWrap) detailWrap.classList.add("open");
+        }
 
-        worldContentEl.innerHTML =
-          '<div class="mock-hero-card">' +
-            '<div class="mock-hero-eyebrow">' + data.eyebrow + '</div>' +
-            '<div class="mock-hero-heading">' + data.heading + '</div>' +
-            '<div class="mock-hero-sub">' + data.sub + '</div>' +
-          '</div>' +
-          '<div class="mock-track-list">' + listHtml + '</div>';
-
-        if (mockNowTitle) mockNowTitle.textContent = data.nowTitle;
-        if (mockNowSub) mockNowSub.textContent = data.nowSub;
-
-        worldButtons.forEach(function (btn) {
-          var active = btn.getAttribute("data-world") === key;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-selected", active ? "true" : "false");
+        tagButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            triggerHaptic(12);
+            var key = btn.getAttribute("data-detail-key");
+            if (activeKey === key) {
+              closeDetail();
+            } else {
+              openDetail(key, btn);
+            }
+          });
         });
-      }
 
-      worldButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          renderMockWorld(btn.getAttribute("data-world"));
-        });
+        if (closeBtn) {
+          closeBtn.addEventListener("click", function () {
+            triggerHaptic(10);
+            closeDetail();
+          });
+        }
       });
-      renderMockWorld("quran");
-
-      var mockPlayBtn = document.getElementById("mock-play-toggle");
-      var mockEq = document.getElementById("mock-eq");
-      var mockPlayIcon = document.getElementById("mock-play-icon");
-      var isMockPlaying = true;
-
-      if (mockPlayBtn && mockEq && mockPlayIcon) {
-        mockPlayBtn.addEventListener("click", function () {
-          isMockPlaying = !isMockPlaying;
-          mockEq.classList.toggle("paused", !isMockPlaying);
-          mockPlayIcon.innerHTML = isMockPlaying
-            ? '<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>'
-            : '<path d="M8 5v14l11-7z"/>';
-        });
-      }
 
       /* =====================================================================
-         4. SMOOTH SCROLL REVEAL (IntersectionObserver)
+         6. SMOOTH SCROLL REVEAL (IntersectionObserver)
          ===================================================================== */
       var revealEls = document.querySelectorAll(".reveal:not(.visible)");
       if ("IntersectionObserver" in window) {
@@ -2037,7 +2870,7 @@
       }
 
       /* =====================================================================
-         5. AUTO-SYNC LATEST RELEASE FROM GITHUB API
+         7. AUTO-SYNC LATEST RELEASE FROM GITHUB API
          ===================================================================== */
       var DEFAULT_APK_URL = "https://github.com/ABDO-A-E/sada/releases/latest/download/Sada.apk";
       var RELEASE_API_URL = "https://api.github.com/repos/ABDO-A-E/sada/releases/latest";
@@ -2084,7 +2917,6 @@
           applyReleaseInfo(tag, sizeStr, url);
         })
         .catch(function () {
-          // Graceful silent fallback to default GitHub latest download URL
           applyReleaseInfo(null, null, DEFAULT_APK_URL);
         });
     })();
