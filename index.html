@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>صدى — مشغل الصوتيات والقرآن والبودكاست للأندرويد</title>
-  <meta name="description" content="قرآن كريم، بودكاست، ومشغل صوتيات بدون إعلانات.">
+  <title>صدى — مشغل الصوتيات والقرآن والحديث والكتب الصوتية للأندرويد</title>
+  <meta name="description" content="قرآن كريم وموسوعة حديث، كتب صوتية، بودكاست ويوتيوب بدون إعلانات، ومحرك صوت 3D — مجاني بالكامل للأندرويد.">
   <meta name="theme-color" content="#000000" id="meta-theme-color" />
 
   <!-- Open Graph / Compact App Preview Card -->
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="صدى">
   <meta property="og:title" content="تطبيق صدى للأندرويد">
-  <meta property="og:description" content="قرآن كريم، بودكاست، ومشغل صوتيات بدون إعلانات.">
+  <meta property="og:description" content="قرآن كريم وموسوعة حديث، كتب صوتية، بودكاست ويوتيوب بدون إعلانات، ومحرك صوت 3D — مجاني بالكامل.">
   <meta property="og:url" content="https://sada-player.vercel.app/">
   <meta property="og:image" content="https://sada-player.vercel.app/icon.png?v=2">
   <meta property="og:image:width" content="512">
@@ -22,7 +22,7 @@
   <!-- Twitter / X Compact Summary Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="تطبيق صدى للأندرويد">
-  <meta name="twitter:description" content="قرآن كريم، بودكاست، ومشغل صوتيات بدون إعلانات.">
+  <meta name="twitter:description" content="قرآن كريم وموسوعة حديث، كتب صوتية، بودكاست ويوتيوب بدون إعلانات، ومحرك صوت 3D — مجاني بالكامل.">
   <meta name="twitter:image" content="https://sada-player.vercel.app/icon.png?v=2">
 
   <link rel="icon" type="image/png" href="https://sada-player.vercel.app/icon.png?v=2" />
@@ -62,6 +62,8 @@
       --accent-green: #4caf6a;
       --accent-gold: #f5d061;
       --accent-rose: #ff4d6d;
+      --accent-purple: #c084fc;
+      --accent-teal: #2dd4bf;
       --cta-bg: #ffffff;
       --cta-text: #000000;
       --cta-shadow: 0 12px 34px rgba(111, 146, 255, 0.24);
@@ -94,6 +96,8 @@
       --accent-green: #4ade80;
       --accent-gold: #e5c158;
       --accent-rose: #fb7185;
+      --accent-purple: #d8b4fe;
+      --accent-teal: #5eead4;
       --cta-bg: #e5c158;
       --cta-text: #071410;
       --cta-shadow: 0 12px 34px rgba(229, 193, 88, 0.24);
@@ -125,6 +129,8 @@
       --accent-green: #4ade80;
       --accent-gold: #f3d27a;
       --accent-rose: #fb7185;
+      --accent-purple: #c4b5fd;
+      --accent-teal: #5eead4;
       --cta-bg: #7dd3fc;
       --cta-text: #0b1221;
       --cta-shadow: 0 12px 34px rgba(125, 211, 252, 0.24);
@@ -156,6 +162,8 @@
       --accent-green: #1f7a47;
       --accent-gold: #b57f15;
       --accent-rose: #e11d48;
+      --accent-purple: #7c3aed;
+      --accent-teal: #0f766e;
       --cta-bg: #1a1a1a;
       --cta-text: #f6f4ee;
       --cta-shadow: 0 12px 30px rgba(26, 26, 26, 0.18);
@@ -1313,10 +1321,22 @@
       border-color: color-mix(in srgb, var(--accent-green) 32%, transparent);
     }
 
+    .feature-icon.icon-books {
+      background: color-mix(in srgb, var(--accent-purple) 16%, transparent);
+      color: var(--accent-purple);
+      border-color: color-mix(in srgb, var(--accent-purple) 32%, transparent);
+    }
+
     .feature-icon.icon-yt {
       background: color-mix(in srgb, var(--accent-rose) 16%, transparent);
       color: var(--accent-rose);
       border-color: color-mix(in srgb, var(--accent-rose) 32%, transparent);
+    }
+
+    .feature-icon.icon-audio {
+      background: color-mix(in srgb, var(--accent-teal) 16%, transparent);
+      color: var(--accent-teal);
+      border-color: color-mix(in srgb, var(--accent-teal) 32%, transparent);
     }
 
     .feature-icon.icon-gold {
@@ -1751,9 +1771,17 @@
   <header class="site-header">
     <nav class="nav-shell" aria-label="التنقل الرئيسي">
       <a href="#top" class="brand-link pressable">
-        <img src="icon.png" alt="أيقونة تطبيق صدى" class="brand-icon" width="36" height="36" draggable="false" />
+        <img
+          src="https://sada-player.vercel.app/icon.png?v=2"
+          onerror="this.onerror=null;this.src='https://placehold.co/72x72/2563eb/ffffff?text=%D8%B5%D8%AF%D9%89';"
+          alt="أيقونة تطبيق صدى"
+          class="brand-icon"
+          width="36"
+          height="36"
+          draggable="false"
+        />
         <span class="brand-name">صدى</span>
-        <span class="version-pill js-version-badge" dir="ltr">v1.6.4</span>
+        <span class="version-pill js-version-badge" dir="ltr">v2.1.1</span>
       </a>
 
       <div class="nav-links">
@@ -1765,6 +1793,7 @@
       <a
         href="https://github.com/ABDO-A-E/sada/releases/latest/download/Sada.apk"
         class="nav-cta pressable js-download-link"
+        target="_blank"
         rel="noopener"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1817,7 +1846,7 @@
             </h1>
 
             <p class="hero-subtitle">
-              تطبيق <strong>صدى</strong> يجمع القرآن الكريم والمصحف والتحفيظ والتفسير، وعالم البودكاست ويوتيوب ميوزك، ومشغل صوتياتك المحلية الاحترافي — في تجربة واحدة فائقة النقاء والسلاسة.
+              تطبيق <strong>صدى</strong> يجمع القرآن الكريم وموسوعة الحديث الشريف، وعالم الكتب الصوتية والبودكاست ويوتيوب ميوزك بدون إعلانات، ومحرك الصوت 3D والخزنة بالبصمة — في تجربة واحدة فائقة النقاء والسلاسة.
             </p>
 
             <div class="download-cluster">
@@ -1826,6 +1855,7 @@
                   id="download-btn-hero"
                   href="https://github.com/ABDO-A-E/sada/releases/latest/download/Sada.apk"
                   class="btn-primary pressable js-download-link"
+                  target="_blank"
                   rel="noopener"
                 >
                   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1841,12 +1871,12 @@
               <div class="release-meta" aria-live="polite">
                 <span class="meta-chip">
                   الإصدار:
-                  <strong class="js-version-text" dir="ltr">v1.6.4</strong>
+                  <strong class="js-version-text" dir="ltr">v2.1.1</strong>
                 </span>
                 <span class="meta-sep"></span>
                 <span class="meta-chip">
                   الحجم:
-                  <strong class="js-size-text" dir="ltr">~7.0 MB</strong>
+                  <strong class="js-size-text" dir="ltr">APK مباشر</strong>
                 </span>
                 <span class="meta-sep"></span>
                 <span class="meta-chip">
@@ -1864,8 +1894,16 @@
                   <div class="phone-notch" aria-hidden="true"></div>
                   <div class="mock-topbar">
                     <div class="mock-title-wrap">
-                      <img src="icon.png" alt="" class="mock-app-icon" width="28" height="28" draggable="false" />
-                      <span class="mock-title" id="mock-screen-title">عالم القرآن</span>
+                      <img
+                        src="https://sada-player.vercel.app/icon.png?v=2"
+                        onerror="this.onerror=null;this.src='https://placehold.co/56x56/2563eb/ffffff?text=%D8%B5%D8%AF%D9%89';"
+                        alt=""
+                        class="mock-app-icon"
+                        width="28"
+                        height="28"
+                        draggable="false"
+                      />
+                      <span class="mock-title" id="mock-screen-title">القرآن والحديث</span>
                     </div>
                     <span class="mock-theme-tag" id="mock-theme-name">الأسود الكلاسيكي</span>
                   </div>
@@ -1882,7 +1920,7 @@
                     </div>
                     <div class="mock-track-info">
                       <div class="mock-track-title" id="mock-now-title">سورة الكهف — مشاري العفاسي</div>
-                      <div class="mock-track-artist" id="mock-now-sub">عالم القرآن • جودة نقية</div>
+                      <div class="mock-track-artist" id="mock-now-sub">عالم القرآن • مخطط الختمة والمراجعة</div>
                     </div>
                     <div class="mock-mini-controls">
                       <button type="button" class="mock-play-btn pressable" id="mock-play-toggle" aria-label="تشغيل أو إيقاف المعاينة">
@@ -1953,19 +1991,19 @@
       </div>
     </section>
 
-    <!-- FEATURES SECTION WITH INTERACTIVE ACCORDION TAGS -->
+    <!-- FEATURES SECTION WITH INTERACTIVE ACCORDION TAGS (6 BALANCED CARDS) -->
     <section class="section" id="features">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-eyebrow">كل ما تحتاجه في تطبيق واحد</span>
-          <h2 class="section-title">أربعة عوالم متكاملة، بواجهة واحدة ناعمة</h2>
+          <h2 class="section-title">كل عوالمك الصوتية، بواجهة واحدة ناعمة</h2>
           <p class="section-desc">
             اضغط على أي وسم أسفل البطاقات لاكتشاف التفاصيل الدقيقة لكل ميزة داخل «صدى».
           </p>
         </div>
 
         <div class="features-grid">
-          <!-- Card 1: Quran -->
+          <!-- Card 1: Quran & Hadith Encyclopedia -->
           <article class="glass-card feature-card reveal" data-feature-card="quran">
             <div class="feature-icon icon-quran" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -1973,26 +2011,26 @@
                 <path d="M8 7h8M8 11h6"/>
               </svg>
             </div>
-            <h3 class="feature-title">القرآن الكريم والتحفيظ والتفسير</h3>
+            <h3 class="feature-title">القرآن الكريم وموسوعة الحديث الشريف</h3>
             <p class="feature-text">
-              مصحف شريف كامل بأنماط قراءة مريحة للعين، أدوات تحفيظ وتكرار للآيات، تفسير نصي وصوتي فوري، ومكتبة واسعة من القراء وإذاعات القرآن المباشرة.
+              مصحف شريف كامل مع مخطط الختمة ووضع المراجعة والحفظ، وموسوعة حديث متكاملة تضم كتب السنة الكبرى والتفاسير أوفلاين، والتحقق من صحة الحديث، ومشاركة بطاقات مصممة.
             </p>
             <div class="feature-hint">اضغط على أي ميزة لمعرفة التفاصيل:</div>
-            <div class="feature-tags" role="group" aria-label="مميزات عالم القرآن الكريم">
+            <div class="feature-tags" role="group" aria-label="مميزات القرآن وموسوعة الحديث">
               <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_mushaf" aria-expanded="false">
-                <span class="tag-dot"></span><span>المصحف الشريف</span>
+                <span class="tag-dot"></span><span>المصحف ووضع المراجعة</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_khatmah" aria-expanded="false">
+                <span class="tag-dot"></span><span>مخطط الختمة الذكية</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_hadith" aria-expanded="false">
+                <span class="tag-dot"></span><span>موسوعة الحديث والتفاسير</span>
               </button>
               <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_tafsir" aria-expanded="false">
                 <span class="tag-dot"></span><span>تفسير نصي وصوتي</span>
               </button>
-              <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_hifz" aria-expanded="false">
-                <span class="tag-dot"></span><span>التحفيظ والتكرار</span>
-              </button>
               <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_radios" aria-expanded="false">
-                <span class="tag-dot"></span><span>إذاعات مباشرة</span>
-              </button>
-              <button type="button" class="feature-tag-btn pressable" data-detail-key="quran_offline" aria-expanded="false">
-                <span class="tag-dot"></span><span>تحميل أوفلاين</span>
+                <span class="tag-dot"></span><span>إذاعات وقراء</span>
               </button>
             </div>
             <div class="feature-detail-wrap" aria-live="polite">
@@ -2008,7 +2046,50 @@
             </div>
           </article>
 
-          <!-- Card 2: Podcasts & YouTube Music -->
+          <!-- Card 2: Audiobooks World -->
+          <article class="glass-card feature-card reveal" data-feature-card="audiobooks">
+            <div class="feature-icon icon-books" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">عالم الكتب الصوتية والروايات</h3>
+            <p class="feature-text">
+              قسم مستقل مخصص للروايات والكتب العربية المسموعة وقنوات وموسوعات البودكاست، بمشغّل كتب احترافي يحفظ سرعتك وفصولك وملاحظاتك الصوتية بالثانية.
+            </p>
+            <div class="feature-hint">اضغط على أي ميزة لمعرفة التفاصيل:</div>
+            <div class="feature-tags" role="group" aria-label="مميزات عالم الكتب الصوتية">
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="books_arabic" aria-expanded="false">
+                <span class="tag-dot"></span><span>روايات وكتب عربية</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="books_channels" aria-expanded="false">
+                <span class="tag-dot"></span><span>قنوات وموسوعات الكتب</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="books_player" aria-expanded="false">
+                <span class="tag-dot"></span><span>مشغّل الكتب والملاحظات</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="books_import" aria-expanded="false">
+                <span class="tag-dot"></span><span>استيراد محلي وتليجرام</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="books_global" aria-expanded="false">
+                <span class="tag-dot"></span><span>كتب عالمية LibriVox</span>
+              </button>
+            </div>
+            <div class="feature-detail-wrap" aria-live="polite">
+              <div class="feature-detail-inner">
+                <div class="feature-detail-box">
+                  <div class="feature-detail-head">
+                    <span class="feature-detail-title"></span>
+                    <button type="button" class="feature-detail-close pressable" aria-label="إغلاق الشرح">إغلاق</button>
+                  </div>
+                  <p class="feature-detail-body"></p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: YouTube Music & Smart Integration -->
           <article class="glass-card feature-card reveal" data-feature-card="ytmusic">
             <div class="feature-icon icon-yt" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -2017,23 +2098,26 @@
                 <path d="M5 19a9 9 0 0 1 0-14M19 5a9 9 0 0 1 0 14"/>
               </svg>
             </div>
-            <h3 class="feature-title">البودكاست ويوتيوب ميوزك</h3>
+            <h3 class="feature-title">يوتيوب ميوزك والتكامل الذكي</h3>
             <p class="feature-text">
-              استمع للبودكاست العربي المصنّف، المحاضرات والكتب الصوتية، والأغاني بدون إعلانات وفي الخلفية، مع تنزيل أوفلاين ومزامنة اختيارية آمنة لحسابك.
+              استمع للبودكاست والمحاضرات والأغاني بدون إعلانات وفي الخلفية، مع المشاركة المباشرة من يوتيوب لصدى، استيراد القوائم بالرابط، والتحميل السريع والذاكرة المؤقتة الذكية.
             </p>
             <div class="feature-hint">اضغط على أي ميزة لمعرفة التفاصيل:</div>
-            <div class="feature-tags" role="group" aria-label="مميزات البودكاست ويوتيوب ميوزك">
-              <button type="button" class="feature-tag-btn pressable" data-detail-key="yt_podcasts" aria-expanded="false">
-                <span class="tag-dot"></span><span>بودكاست ومحاضرات</span>
+            <div class="feature-tags" role="group" aria-label="مميزات يوتيوب ميوزك والتكامل الذكي">
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="yt_share" aria-expanded="false">
+                <span class="tag-dot"></span><span>المشاركة إلى صدى</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="yt_playlists" aria-expanded="false">
+                <span class="tag-dot"></span><span>استيراد البلاي ليست</span>
               </button>
               <button type="button" class="feature-tag-btn pressable" data-detail-key="yt_offline" aria-expanded="false">
-                <span class="tag-dot"></span><span>تحميل أوفلاين</span>
+                <span class="tag-dot"></span><span>تحميل سريع + Smart Cache</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="yt_sponsorblock" aria-expanded="false">
+                <span class="tag-dot"></span><span>تخطي SponsorBlock</span>
               </button>
               <button type="button" class="feature-tag-btn pressable" data-detail-key="yt_sync" aria-expanded="false">
-                <span class="tag-dot"></span><span>مزامنة الحساب</span>
-              </button>
-              <button type="button" class="feature-tag-btn pressable" data-detail-key="yt_adfree" aria-expanded="false">
-                <span class="tag-dot"></span><span>بدون إعلانات</span>
+                <span class="tag-dot"></span><span>بدون إعلانات ومزامنة</span>
               </button>
             </div>
             <div class="feature-detail-wrap" aria-live="polite">
@@ -2049,35 +2133,76 @@
             </div>
           </article>
 
-          <!-- Card 3: Local Audio Player -->
+          <!-- Card 4: 3D Audio Engine & Real Nature Mixer -->
+          <article class="glass-card feature-card reveal" data-feature-card="audio_engine">
+            <div class="feature-icon icon-audio" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12h2M6 8v8M10 5v14M14 9v6M18 7v10M22 12h-2"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">محرك الصوت 3D ومازج الطبيعة</h3>
+            <p class="feature-text">
+              عيش تجربة صوت محيطي 3D و8D تفاعلية بالرادار، ووضع Slowed + Reverb وتغيير النبرة، ومازج يضم 7 أصوات طبيعية حقيقية تعمل في الخلفية مع أي محتوى.
+            </p>
+            <div class="feature-hint">اضغط على أي ميزة لمعرفة التفاصيل:</div>
+            <div class="feature-tags" role="group" aria-label="مميزات محرك الصوت والمازج">
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="audio_3d" aria-expanded="false">
+                <span class="tag-dot"></span><span>صوت محيطي 3D و8D</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="audio_ambient" aria-expanded="false">
+                <span class="tag-dot"></span><span>7 أصوات طبيعية حقيقية</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="audio_slowed" aria-expanded="false">
+                <span class="tag-dot"></span><span>Slowed + Reverb وPitch</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="audio_eq" aria-expanded="false">
+                <span class="tag-dot"></span><span>معادل EQ وتوحيد الصوت</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="audio_queue" aria-expanded="false">
+                <span class="tag-dot"></span><span>قائمة «التالي» الموحّدة</span>
+              </button>
+            </div>
+            <div class="feature-detail-wrap" aria-live="polite">
+              <div class="feature-detail-inner">
+                <div class="feature-detail-box">
+                  <div class="feature-detail-head">
+                    <span class="feature-detail-title"></span>
+                    <button type="button" class="feature-detail-close pressable" aria-label="إغلاق الشرح">إغلاق</button>
+                  </div>
+                  <p class="feature-detail-body"></p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5: Local Player, Biometric Vault & Stats -->
           <article class="glass-card feature-card reveal" data-feature-card="local">
             <div class="feature-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 18V5l12-2v13"/>
-                <circle cx="6" cy="18" r="3"/>
-                <circle cx="18" cy="16" r="3"/>
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
               </svg>
             </div>
-            <h3 class="feature-title">مشغل صوتيات محلي متكامل</h3>
+            <h3 class="feature-title">المشغّل المحلي، الخزنة، وإحصائياتي</h3>
             <p class="feature-text">
-              تنظيم ذكي لملفات الجهاز والمجلدات وقوائم التشغيل، مع معادل صوتي احترافي، تداخل سلس بين المقاطع، تخطي الصمت، كلمات الأغاني، وويدجت زجاجي.
+              تنظيم كامل لملفات جهازك ومجلداتك، مع خزنة صوتية محمية بالبصمة، أداة استخراج الصوت من الفيديو بسرعة البرق، وشاشة إحصائيات تفصيلية لنشاط استماعك.
             </p>
             <div class="feature-hint">اضغط على أي ميزة لمعرفة التفاصيل:</div>
-            <div class="feature-tags" role="group" aria-label="مميزات مشغل الصوتيات المحلي">
-              <button type="button" class="feature-tag-btn pressable" data-detail-key="local_eq" aria-expanded="false">
-                <span class="tag-dot"></span><span>معادل صوتي EQ</span>
+            <div class="feature-tags" role="group" aria-label="مميزات المشغل المحلي والخصوصية">
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="local_vault" aria-expanded="false">
+                <span class="tag-dot"></span><span>الخزنة الخاصة بالبصمة</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="local_extractor" aria-expanded="false">
+                <span class="tag-dot"></span><span>استخراج الصوت من الفيديو</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="local_stats" aria-expanded="false">
+                <span class="tag-dot"></span><span>شاشة إحصائياتي</span>
               </button>
               <button type="button" class="feature-tag-btn pressable" data-detail-key="local_crossfade" aria-expanded="false">
-                <span class="tag-dot"></span><span>Crossfade</span>
-              </button>
-              <button type="button" class="feature-tag-btn pressable" data-detail-key="local_silence" aria-expanded="false">
-                <span class="tag-dot"></span><span>تخطي الصمت</span>
+                <span class="tag-dot"></span><span>Crossfade وتخطي الصمت</span>
               </button>
               <button type="button" class="feature-tag-btn pressable" data-detail-key="local_lyrics" aria-expanded="false">
-                <span class="tag-dot"></span><span>كلمات الأغاني</span>
-              </button>
-              <button type="button" class="feature-tag-btn pressable" data-detail-key="local_widget" aria-expanded="false">
-                <span class="tag-dot"></span><span>ويدجت زجاجي</span>
+                <span class="tag-dot"></span><span>كلمات الأغاني LRC</span>
               </button>
             </div>
             <div class="feature-detail-wrap" aria-live="polite">
@@ -2093,16 +2218,16 @@
             </div>
           </article>
 
-          <!-- Card 4: Themes & Lite Mode -->
+          <!-- Card 6: Themes, Performance & Auto Updates -->
           <article class="glass-card feature-card reveal" data-feature-card="themes">
             <div class="feature-icon icon-gold" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
               </svg>
             </div>
-            <h3 class="feature-title">4 ثيمات فاخرة ووضع الأداء الخفيف</h3>
+            <h3 class="feature-title">4 ثيمات فاخرة وتحديث تلقائي</h3>
             <p class="feature-text">
-              بدّل لحظياً بين الأسود OLED الكلاسيكي، الأخضر الزمردي، الأزرق الليلي، والنهاري الدافئ، مع وضع أداء خفيف للأجهزة الضعيفة وتوفير البطارية.
+              بدّل لحظياً بين الأسود OLED الكلاسيكي، الأخضر الزمردي، الأزرق الليلي، والنهاري الدافئ، مع وضع الأداء الخفيف وتحديثات تلقائية مباشرة داخل التطبيق.
             </p>
             <div class="feature-hint">اضغط على أي ميزة لمعرفة التفاصيل:</div>
             <div class="feature-tags" role="group" aria-label="مميزات الثيمات والأداء">
@@ -2114,6 +2239,9 @@
               </button>
               <button type="button" class="feature-tag-btn pressable" data-detail-key="ui_lite" aria-expanded="false">
                 <span class="tag-dot"></span><span>وضع الأداء الخفيف</span>
+              </button>
+              <button type="button" class="feature-tag-btn pressable" data-detail-key="ui_updates" aria-expanded="false">
+                <span class="tag-dot"></span><span>تحديث تلقائي</span>
               </button>
               <button type="button" class="feature-tag-btn pressable" data-detail-key="ui_fps" aria-expanded="false">
                 <span class="tag-dot"></span><span>سلاسة 60fps</span>
@@ -2284,7 +2412,7 @@
             <div class="step-num">3</div>
             <div>
               <h3>اضغط «تثبيت» واستمتع</h3>
-              <p>خلال لحظات يصبح «صدى» جاهزاً للاستخدام — مجاني 100%، بدون إعلانات، ويدعم العمل أوفلاين.</p>
+              <p>خلال لحظات يصبح «صدى» جاهزاً للاستخدام — مجاني 100%، بدون إعلانات، ويدعم العمل أوفلاين والتحديث التلقائي.</p>
             </div>
           </div>
         </div>
@@ -2295,7 +2423,15 @@
     <section class="section">
       <div class="container">
         <div class="glass-card final-cta reveal">
-          <img src="icon.png" alt="أيقونة صدى" class="final-cta-icon" width="68" height="68" draggable="false" />
+          <img
+            src="https://sada-player.vercel.app/icon.png?v=2"
+            onerror="this.onerror=null;this.src='https://placehold.co/136x136/2563eb/ffffff?text=%D8%B5%D8%AF%D9%89';"
+            alt="أيقونة صدى"
+            class="final-cta-icon"
+            width="68"
+            height="68"
+            draggable="false"
+          />
           <h2>جاهز لتجربة صوتية مختلفة كلياً؟</h2>
           <p>
             انضم الآن وحمّل أحدث إصدار من تطبيق «صدى» مباشرة على هاتفك الأندرويد.
@@ -2305,18 +2441,19 @@
               <a
                 href="https://github.com/ABDO-A-E/sada/releases/latest/download/Sada.apk"
                 class="btn-primary pressable js-download-link"
+                target="_blank"
                 rel="noopener"
               >
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
                 </svg>
-                <span>تحميل أحدث إصدار (<span class="js-version-text" dir="ltr">v1.6.4</span>)</span>
+                <span>تحميل أحدث إصدار (<span class="js-version-text" dir="ltr">v2.1.1</span>)</span>
               </a>
             </div>
             <div class="release-meta">
-              <span class="meta-chip">الحجم: <strong class="js-size-text" dir="ltr">~7.0 MB</strong></span>
+              <span class="meta-chip">الحجم: <strong class="js-size-text" dir="ltr">APK مباشر</strong></span>
               <span class="meta-sep"></span>
-              <span class="meta-chip">موقّع رسمياً • <strong>APK مباشر</strong></span>
+              <span class="meta-chip">موقّع رسمياً • <strong>تحديث تلقائي</strong></span>
             </div>
           </div>
         </div>
@@ -2332,7 +2469,7 @@
         <a href="#themes" class="pressable">الثيمات</a>
         <a href="#install" class="pressable">التثبيت</a>
       </div>
-      <p>تطبيق صدى (Sada Audio Player) — الإصدار <span class="js-version-text" dir="ltr">v1.6.4</span></p>
+      <p>تطبيق صدى (Sada Audio Player) — الإصدار <span class="js-version-text" dir="ltr">v2.1.1</span></p>
     </div>
   </footer>
 
@@ -2421,27 +2558,27 @@
          4. FULL INTERACTIVE SADA PHONE SIMULATOR (5 SCREENS + LIQUID GLASS NAV)
          ===================================================================== */
       var TRACKS_DB = [
-        { id: "q1", world: "quran",   icon: "📖", title: "سورة الكهف — مشاري العفاسي",     sub: "عالم القرآن • جودة نقية",          offline: true,  live: false },
-        { id: "q2", world: "quran",   icon: "📖", title: "سورة البقرة — عبدالباسط مجوّد",  sub: "عالم القرآن • المصحف المجوّد",     offline: true,  live: false },
-        { id: "q3", world: "quran",   icon: "📻", title: "إذاعة القرآن الكريم — القاهرة",  sub: "بث مباشر متواصل 24 ساعة",          offline: false, live: true  },
-        { id: "q4", world: "quran",   icon: "✨", title: "التفسير الميسّر الصوتي",          sub: "جزء عمّ • وضع التحفيظ والتكرار",   offline: true,  live: false },
+        { id: "q1", world: "quran",   icon: "📖", title: "سورة الكهف — مشاري العفاسي",       sub: "عالم القرآن • مخطط الختمة والمراجعة", offline: true,  live: false },
+        { id: "q2", world: "quran",   icon: "📜", title: "موسوعة الحديث • حديث اليوم بالتفسير", sub: "الأربعين النووية وكتب السنة الثمانية", offline: true,  live: false },
+        { id: "q3", world: "quran",   icon: "📻", title: "إذاعة القرآن الكريم — القاهرة",    sub: "بث مباشر متواصل 24 ساعة",            offline: false, live: true  },
+        { id: "q4", world: "quran",   icon: "✨", title: "التفسير الميسّر الصوتي",            sub: "جزء عمّ • وضع التحفيظ والتكرار",     offline: true,  live: false },
 
-        { id: "y1", world: "ytmusic", icon: "🎙️", title: "بودكاست فنجان — حلقة مختارة",   sub: "أعمال وتطوير ذات • 52 دقيقة",      offline: true,  live: false },
-        { id: "y2", world: "ytmusic", icon: "🎙️", title: "بودكاست وعي والسيرة النبوية",    sub: "ديني وسيرة • 48 دقيقة",            offline: true,  live: false },
-        { id: "y3", world: "ytmusic", icon: "🎧", title: "دروس السيرة وكتب صوتية كاملة",  sub: "صوتيات ومحاضرات • 36 دقيقة",       offline: false, live: false },
-        { id: "y4", world: "ytmusic", icon: "❤️", title: "الأغاني التي أعجبتك (حسابك)",   sub: "متزامنة مع حساب YouTube Music",    offline: true,  live: false },
+        { id: "y1", world: "ytmusic", icon: "📚", title: "عالم الكتب الصوتية • روايات عربية", sub: "مكتبة مسموعة • فصول وملاحظات",       offline: true,  live: false },
+        { id: "y2", world: "ytmusic", icon: "🎙️", title: "بودكاست فنجان — حلقة مختارة",     sub: "بدون إعلانات • SponsorBlock ذكي",    offline: true,  live: false },
+        { id: "y3", world: "ytmusic", icon: "🔗", title: "قائمة مستوردة من يوتيوب بالرابط",  sub: "Share to Sada • Smart Cache",         offline: false, live: false },
+        { id: "y4", world: "ytmusic", icon: "❤️", title: "الأغاني التي أعجبتك (حسابك)",     sub: "متزامنة مع حساب YouTube Music",      offline: true,  live: false },
 
-        { id: "l1", world: "local",   icon: "🎵", title: "محاضرات التزكية المختارة",       sub: "المجلدات المحلية • تخطي الصمت",     offline: true,  live: false },
-        { id: "l2", world: "local",   icon: "🎚️", title: "ملف صوتي هادئ للتركيز",         sub: "المكتبة المحلية • Crossfade 3ث",   offline: true,  live: false },
-        { id: "l3", world: "local",   icon: "🌙", title: "ملخص كتاب صوتي مسموع",           sub: "السرعة 1.25x • مؤقت النوم",        offline: true,  live: false }
+        { id: "l1", world: "local",   icon: "🌧️", title: "مازج الطبيعة • مطر ومدفأة حقيقية", sub: "7 أصوات طبيعية نقية للتركيز والنوم", offline: true,  live: false },
+        { id: "l2", world: "local",   icon: "🎧", title: "محرك الصوت 3D/8D + Slowed",        sub: "رادار محيطي • Crossfade • EQ",       offline: true,  live: false },
+        { id: "l3", world: "local",   icon: "🔒", title: "الخزنة الصوتية الخاصة (بالبصمة)",  sub: "ملفات معزولة + استخراج من فيديو",    offline: true,  live: false }
       ];
 
       var SCREEN_TITLES = {
-        quran:    "عالم القرآن",
-        ytmusic:  "يوتيوب ميوزك",
-        local:    "الصوتيات المحلية",
+        quran:    "القرآن والحديث",
+        ytmusic:  "ميوزك والكتب",
+        local:    "الصوتيات والمؤثرات",
         search:   "البحث السريع",
-        settings: "الإعدادات والمعادل"
+        settings: "الإعدادات والمحرك"
       };
 
       var activeTab = "quran";
@@ -2450,6 +2587,7 @@
       var activeSearchFilter = "all";
       var simSettings = {
         eq: true,
+        spatial3d: true,
         crossfade: true,
         skipSilence: false,
         readingMode: "dark" // dark | paper | night
@@ -2499,7 +2637,6 @@
         isPlaying = true;
         progressVal = 24 + Math.floor(Math.random() * 52);
         updateMiniPlayer();
-        // Highlight currently playing track in viewport
         if (mockViewport) {
           mockViewport.querySelectorAll(".mock-track").forEach(function (row) {
             row.classList.toggle("is-playing", row.getAttribute("data-track-id") === activeTrackId);
@@ -2537,11 +2674,11 @@
           html =
             '<div class="mock-screen-pane">' +
               '<div class="mock-hero-card">' +
-                '<div class="mock-hero-eyebrow">المصحف الشريف • التحفيظ والتفسير</div>' +
-                '<div class="mock-hero-heading">اضغط على أي سورة أو إذاعة للتجربة</div>' +
-                '<div class="mock-hero-sub">تفسير نصي وصوتي • تكرار الآيات • تحميل أوفلاين</div>' +
+                '<div class="mock-hero-eyebrow">المصحف الشريف • موسوعة الحديث</div>' +
+                '<div class="mock-hero-heading">اضغط على أي سورة أو حديث للتجربة</div>' +
+                '<div class="mock-hero-sub">مخطط الختمة • وضع المراجعة • تفاسير أوفلاين</div>' +
               '</div>' +
-              '<div class="mock-section-label"><span>تلاوات وإذاعات مختارة</span><span>4 عناصر</span></div>' +
+              '<div class="mock-section-label"><span>تلاوات وموسوعة الحديث</span><span>4 عناصر</span></div>' +
               renderTrackRows(qTracks) +
             '</div>';
         } else if (tabKey === "ytmusic") {
@@ -2549,9 +2686,9 @@
           html =
             '<div class="mock-screen-pane">' +
               '<div class="mock-hero-card">' +
-                '<div class="mock-hero-eyebrow">يوتيوب ميوزك والبودكاست</div>' +
-                '<div class="mock-hero-heading">بودكاست عربي، محاضرات، وموسيقى</div>' +
-                '<div class="mock-hero-sub">بدون إعلانات • تحميل أوفلاين • مزامنة حسابك</div>' +
+                '<div class="mock-hero-eyebrow">الكتب الصوتية ويوتيوب ميوزك</div>' +
+                '<div class="mock-hero-heading">روايات عربية، بودكاست، وموسيقى</div>' +
+                '<div class="mock-hero-sub">Share to Sada • تحميل سريع • بدون إعلانات</div>' +
               '</div>' +
               '<div class="mock-section-label"><span>استكشف ومكتبتي</span><span>4 عناصر</span></div>' +
               renderTrackRows(yTracks) +
@@ -2561,11 +2698,11 @@
           html =
             '<div class="mock-screen-pane">' +
               '<div class="mock-hero-card">' +
-                '<div class="mock-hero-eyebrow">مشغل الصوتيات المحلي • Media3</div>' +
-                '<div class="mock-hero-heading">ملفات جهازك ومجلداتك بأعلى نقاء</div>' +
-                '<div class="mock-hero-sub">معادل EQ • Crossfade • تخطي الصمت • كلمات LRC</div>' +
+                '<div class="mock-hero-eyebrow">محرك الصوت 3D • الخزنة • إحصائياتي</div>' +
+                '<div class="mock-hero-heading">أدوات احترافية لصوتياتك المحلية</div>' +
+                '<div class="mock-hero-sub">أصوات طبيعية حقيقية • استخراج من فيديو • بالبصمة</div>' +
               '</div>' +
-              '<div class="mock-section-label"><span>مكتبة الجهاز (أوفلاين)</span><span>3 عناصر</span></div>' +
+              '<div class="mock-section-label"><span>أدوات ومكتبة الجهاز</span><span>3 عناصر</span></div>' +
               renderTrackRows(lTracks) +
             '</div>';
         } else if (tabKey === "search") {
@@ -2574,9 +2711,9 @@
             : TRACKS_DB.filter(function (t) { return t.world === activeSearchFilter; });
           var chips = [
             { k: "all",     l: "الكل" },
-            { k: "quran",   l: "القرآن" },
-            { k: "ytmusic", l: "بودكاست وميوزك" },
-            { k: "local",   l: "محلي" }
+            { k: "quran",   l: "قرآن وحديث" },
+            { k: "ytmusic", l: "كتب وميوزك" },
+            { k: "local",   l: "محلي و3D" }
           ].map(function (c) {
             return '<button type="button" class="mock-chip pressable' + (activeSearchFilter === c.k ? ' active' : '') + '" data-search-filter="' + c.k + '">' + c.l + '</button>';
           }).join("");
@@ -2619,6 +2756,10 @@
                 '<div class="mock-eq-visual">' + eqBarsHtml + '</div>' +
               '</div>' +
               '<div class="mock-setting-card">' +
+                '<button type="button" class="mock-setting-row pressable" data-sim-toggle="spatial3d">' +
+                  '<div><div class="mock-setting-title">محرك الصوت المحيطي 3D / 8D</div><div class="mock-setting-sub">' + (simSettings.spatial3d ? 'مفعّل • دوران مكاني ناعم' : 'معطّل • ستيريو عادي') + '</div></div>' +
+                  '<span class="mini-switch' + (simSettings.spatial3d ? ' on' : '') + '"></span>' +
+                '</button>' +
                 '<button type="button" class="mock-setting-row pressable" data-sim-toggle="crossfade">' +
                   '<div><div class="mock-setting-title">تداخل المقاطع (Crossfade)</div><div class="mock-setting-sub">' + (simSettings.crossfade ? 'مفعّل • انتقال سلس 3 ثوانٍ' : 'معطّل') + '</div></div>' +
                   '<span class="mini-switch' + (simSettings.crossfade ? ' on' : '') + '"></span>' +
@@ -2686,7 +2827,6 @@
 
       function activateNavTab(tabKey, slotIndex, withElasticPulse) {
         if (mockNavSlider) {
-          // RTL: slot 0 sits at right: 4px; moving left uses negative translateX (-slot * 100%)
           mockNavSlider.style.transform = "translateX(" + (-slotIndex * 100) + "%)";
         }
         mockNavBtns.forEach(function (btn) {
@@ -2734,65 +2874,114 @@
       activateNavTab("quran", 0, false);
 
       /* =====================================================================
-         5. INTERACTIVE FEATURE TAG ACCORDIONS (ALL 4 FEATURE CARDS)
+         5. INTERACTIVE FEATURE TAG ACCORDIONS (ALL 6 FEATURE CARDS)
          ===================================================================== */
       var FEATURE_DETAILS = {
         quran_mushaf: {
-          title: "المصحف الشريف الكامل",
-          body: "مصحف مرتّب بالسور والأجزاء مع 3 أنماط قراءة مستقلة (Aa: داكن، ورقي كريمي، ليلي) مريحة للعين، وحفظ تلقائي لآخر موضع قراءة والانتقال الفوري لأي سورة."
+          title: "المصحف الشريف ووضع المراجعة والحفظ",
+          body: "مصحف كامل بـ 3 أنماط قراءة مريحة للعين (داكن، ورقي، ليلي)، مع وضع المراجعة الذكي الذي يُخفي نص الآيات وتلمس أي آية لكشفها مع خيار تلميح أول كلمة، ووضع التكرار (A-B) للتحفيظ."
+        },
+        quran_khatmah: {
+          title: "مخطط الختمة الذكية",
+          body: "اختر مدة ختمتك (15، 30، 60 يوماً أو مدة مخصصة) للقراءة أو الاستماع، ليحسب لك وردك اليومي بالصفحات ويفتح لك صفحة ورد اليوم مباشرة في المصحف مع تذكير يومي اختياري."
+        },
+        quran_hadith: {
+          title: "موسوعة الحديث الشريف والتفاسير أوفلاين",
+          body: "تضم الأربعين النووية بشرحها أوفلاين وكتب السنة الكبرى (البخاري، مسلم، رياض الصالحين، والسنن) بأرقام كاملة، مع التحقق من درجة الحديث عبر الدرر السنية، وشروح صوتية مدمجة، ومشاركة الحديث كصورة بطاقة بالتفسير."
         },
         quran_tafsir: {
-          title: "التفسير النصي والصوتي",
-          body: "يتيح لك استعراض التفسير المكتوب الميسّر أو الاستماع إلى التفسير الصوتي البشري لكل آية مباشرة دون مغادرة المصحف، لتجمع بين التلاوة والفهم بسهولة."
-        },
-        quran_hifz: {
-          title: "وضع التحفيظ والتكرار (A-B)",
-          body: "أداة تحفيظ متكاملة لتحديد مقطع من الآيات وتكراره تلقائياً بعدد المرات المطلوب مع التحكم المرن بسرعة التلاوة لتثبيت الحفظ والمراجعة اليومية."
+          title: "التفسير النصي والصوتي للآيات",
+          body: "استعرض التفسير المكتوب الميسّر أو استمع إلى التفسير الصوتي البشري لكل آية مباشرة دون مغادرة المصحف، لتجمع بين التلاوة والتدبّر بسهولة."
         },
         quran_radios: {
-          title: "إذاعات القرآن المباشرة",
-          body: "بث مباشر على مدار الساعة لإذاعة القرآن الكريم من القاهرة وإذاعات القراء والرقية الشرعية والفتاوى بجودة مستقرة مع إمكانية حفظ إذاعاتك المفضلة."
+          title: "إذاعات مباشرة ومكتبة قراء واسعة",
+          body: "بث مباشر على مدار الساعة لإذاعة القرآن الكريم من القاهرة وإذاعات القراء والرقية الشرعية، مع إمكانية تحميل السور للاستماع أوفلاين بدون إنترنت."
         },
-        quran_offline: {
-          title: "تحميل السور للعمل أوفلاين",
-          body: "حمّل أي سورة أو مصحف كامل لقارئك المفضل لتعمل معك في أي وقت بدون إنترنت تماماً، مع إبقاء ملفاتك المحلية مرتبة ومعزولة."
+
+        books_arabic: {
+          title: "روايات وكتب عربية مسموعة ومصنّفة",
+          body: "مكتبة عربية منظمة بتصنيفات حقيقية (روايات وأدب، علم نفس وتطوير ذات، تاريخ وحضارات، فكر وفلسفة، سيرة، وملخصات كتب) مع بحث ذكي باسم الكاتب أو الرواية."
         },
-        yt_podcasts: {
-          title: "بودكاست عربي ومحاضرات مصنّفة",
-          body: "أقسام جاهزة للبودكاست العربي (ديني وسيرة، أعمال وتطوير ذات، ثقافي وتاريخي) وقسم للصوتيات والكتب المسموعة، مع إمكانية اختيار القسم الافتراضي من الإعدادات."
+        books_channels: {
+          title: "قنوات وموسوعات الكتب الصوتية",
+          body: "دعم متكامل لقنوات وموسوعات الكتب الضخمة عبر RSS مع شريط بحث فوري داخل القناة، تجميع الأجزاء المترابطة، والدخول لصفحة القناة أو الكاتب بضغطة واحدة."
+        },
+        books_player: {
+          title: "مشغّل الكتب الاحترافي ودفتر الملاحظات",
+          body: "يحفظ موضع وسرعة كل كتاب على حدة، مع التراجع 5 ثوانٍ تلقائياً عند العودة، زر التراجع عن القفزة الخاطئة، مؤقت نهاية الفصل، ودفتر ملاحظات يربط اقتباساتك بالثانية."
+        },
+        books_import: {
+          title: "الاستيراد المحلي وقنوات تليجرام واليوتيوب",
+          body: "حوّل مجلدات الكتب على جهازك أو فصول تليجرام بترتيب رقمي طبيعي إلى كتاب واحد بفصوله، أو ادمج أي قائمة تشغيل على يوتيوب ككتاب صوتي متكامل."
+        },
+        books_global: {
+          title: "كتب عالمية مجانية (LibriVox)",
+          body: "قسم مستقل يتيح تصفح والاستماع لآلاف الكتب والأعمال الأدبية الكلاسيكية العالمية مجاناً وبجودة صوتية عالية."
+        },
+
+        yt_share: {
+          title: "المشاركة إلى صدى (Share to Sada)",
+          body: "شارك أي رابط فيديو أو Shorts أو قائمة تشغيل من تطبيق يوتيوب أو المتصفح مباشرة إلى صدى، لتظهر نافذة زجاجية فورية للتشغيل في الخلفية أو الإضافة لقائمة «التالي» أو التحميل أوفلاين."
+        },
+        yt_playlists: {
+          title: "استيراد قوائم التشغيل بالرابط",
+          body: "الصق رابط أي قائمة تشغيل من يوتيوب أو يوتيوب ميوزك ليتم استيرادها بكامل مقاطعها وأغلفتها فوراً داخل مكتبتك الشخصية."
         },
         yt_offline: {
-          title: "التحميل الأوفلاين المعزول",
-          body: "نزّل الحلقات والمحاضرات والمقاطع مع أغلفتها عالية الدقة في مجلد خاص داخل التطبيق للاستماع بدون إنترنت دون تلويث مجلد الموسيقى بجهازك."
+          title: "تحميل فائق السرعة + Smart Cache",
+          body: "محرك تحميل مقطّع فائق السرعة مع إمكانية إيقاف أي تحميل بأمان، بالإضافة إلى الذاكرة المؤقتة الذكية (Smart Cache) التي تحفظ ما استمعت إليه مؤخراً للتشغيل الفوري بدون إنترنت."
+        },
+        yt_sponsorblock: {
+          title: "تخطي الإعلانات الداخلية (SponsorBlock)",
+          body: "ميزة اختيارية ذكية تتجاوز الإعلانات الدعائية داخل الفيديوهات والمقدمات غير الموسيقية تلقائياً، مع زر «تراجع» فوري إذا رغبت في سماع الجزء المتخطّى."
         },
         yt_sync: {
-          title: "مزامنة اختيارية وآمنة لحساب YouTube Music",
-          body: "سجّل دخولك اختيارياً لمزامنة قوائم التشغيل والأغاني المعجب بها ❤️ مباشرة، وتُحفظ الجلسة محلياً على جهازك فقط، مع استمرار عمل التطبيق بالكامل للزوار."
+          title: "بدون إعلانات ومزامنة اختيارية لحسابك",
+          body: "تشغيل صوتي نقي في الخلفية وعند قفل الشاشة بدون إعلانات، مع إمكانية مزامنة قوائمك والأغاني المعجب بها محلياً على جهازك فقط، وزر المفضلة مباشرة من الإشعار."
         },
-        yt_adfree: {
-          title: "تشغيل نقي بالخلفية وبدون إعلانات",
-          body: "استماع صوتي صافٍ بالخلفية وعند قفل الشاشة بدون أي إعلانات، مع خيار الجودة العالية (Opus/AAC) أو وضع توفير البيانات لتقليل استهلاك الباقة."
+
+        audio_3d: {
+          title: "محرك الصوت المحيطي 3D و8D بالرادار",
+          body: "تحكم لحظي في مكان الصوت حول رأسك عبر رادار تفاعلي، أو فعّل وضع الـ 8D للدوران التلقائي الناعم بالسرعة التي تفضلها مع السماعات."
         },
-        local_eq: {
-          title: "معادل صوتي احترافي (EQ) + Bass Boost",
-          body: "معادل صوتي بـ 5 نطاقات ترددية مع أوضاع جاهزة وتضخيم الباس (Bass Boost) وتعزيز مستوى الصوت (Loudness) لتخصيص النقاء حسب سماعتك."
+        audio_ambient: {
+          title: "مازج الأصوات الطبيعية الـ 7 الحقيقية",
+          body: "7 تسجيلات طبيعية حقيقية ونقية 100% (مطر، حطب مدفأة، أمواج بحر، رعد بعيد، جدول ماء، نسيم ليل، وشلال دافئ) تعمل كخلفية مريحة أثناء القراءة أو المذاكرة أو النوم مع خلطات جاهزة."
+        },
+        audio_slowed: {
+          title: "وضع Slowed + Reverb وتغيير النبرة (Pitch)",
+          body: "مفتاح سريع لتأثير Slowed + Reverb الفوري مع شريط دقيق لتغيير حدة الصوت (Pitch) وسرعة التشغيل بحرية كاملة."
+        },
+        audio_eq: {
+          title: "معادل صوتي احترافي (EQ) وتوحيد مستوى الصوت",
+          body: "معادل صوتي بـ 5 نطاقات ترددية مع تضخيم الباس (Bass Boost) وتعزيز وتوحيد مستوى الصوت بين المقاطع المختلفة لتجربة استماع متوازنة."
+        },
+        audio_queue: {
+          title: "قائمة «التالي» الموحّدة بالسحب الحر",
+          body: "أضف أي مقطع من أي قسم إلى قائمة انتظار واحدة مرتّبة، وأعد ترتيب المقاطع بالسحب والإفلات المستمر أو اسحب للإزالة بكل سلاسة."
+        },
+
+        local_vault: {
+          title: "الخزنة الصوتية الخاصة بالبصمة",
+          body: "احمِ تسجيلاتك وملفاتك الصوتية الخاصة بالبصمة أو قفل الجهاز داخل مجلد معزول تماماً يختفي عن باقي التطبيقات، مع قفل تلقائي ووضع الخصوصية في الإشعار."
+        },
+        local_extractor: {
+          title: "استخراج الصوت من الفيديو محلياً",
+          body: "حوّل أي فيديو على هاتفك إلى ملف صوتي نقي (.m4a) بجودته الأصلية خلال ثوانٍ معدودة وبشكل أوفلاين كامل دون التأثير على حجم التطبيق."
+        },
+        local_stats: {
+          title: "شاشة «إحصائياتي» وسلسلة الأيام",
+          body: "تابع ساعات استماعك وتوزيع وقتك بين القرآن والكتب والموسيقى، وسلسلة الأيام المتتالية (Streak)، وأكثر القراء والمقاطع استماعاً مع بطاقة صورة جاهزة للمشاركة."
         },
         local_crossfade: {
-          title: "تداخل المقاطع السلس (Crossfade)",
-          body: "يدمج نهاية المقطع الحالي ببداية المقطع التالي بتدرج صوتي ناعم قابل للتخصيص من 1 إلى 10 ثوانٍ لتجربة استماع متواصلة بدون انقطاع."
-        },
-        local_silence: {
-          title: "تخطي الصمت التلقائي",
-          body: "يتجاوز فترات السكون والفواصل الصامتة تلقائياً أثناء التشغيل — مثالي للمحاضرات الدروس الطويلة، التسجيلات، والكتب الصوتية لتوفير وقتك."
+          title: "تداخل المقاطع السلس وتخطي الصمت",
+          body: "يدمج نهاية المقطع ببداية التالي بتدرج ناعم (Crossfade)، مع تخطي فترات السكون تلقائياً في المحاضرات والكتب، ودعم ذكي لأزرار الصوت وسماعات البلوتوث."
         },
         local_lyrics: {
-          title: "كلمات الأغاني (أوفلاين وأونلاين)",
-          body: "قراءة ملفات الكلمات المتزامنة (LRC) والكلمات المدمجة في الملف الصوتي أوفلاين دائماً، مع خيار التعرف على الكلمات أونلاين عند الطلب فقط."
+          title: "كلمات الأغاني المتزامنة (LRC)",
+          body: "قراءة ملفات الكلمات المتزامنة (LRC) والكلمات المدمجة في الملف الصوتي أوفلاين دائماً، مع خيار جلب الكلمات أونلاين عند الطلب."
         },
-        local_widget: {
-          title: "ويدجت زجاجي للشاشة الرئيسية",
-          body: "ويدجت بتصميم Liquid Glass على الشاشة الرئيسية يتيح التحكم الفوري بالتشغيل والإيقاف والمقطع التالي والمفضلة دون الحاجة لفتح التطبيق."
-        },
+
         ui_glass: {
           title: "تصميم Liquid Glass الأصلي",
           body: "شريط تنقل زجاجي عائم بتأثير الانكسار الضوئي الناعم وحواف لامعة مع حركة انتقال سلسة، يحافظ على وضوح الأيقونات والخط العربي بأعلى دقة."
@@ -2804,6 +2993,10 @@
         ui_lite: {
           title: "وضع الأداء الخفيف وتوفير البطارية",
           body: "خيار ذكي يستبدل التمويه الزجاجي اللحظي الثقيل بأسطح شفافة خفيفة وتبسيط الأنيميشن لتقليل استهلاك البطارية وضمان استقرار تام على الأجهزة الضعيفة."
+        },
+        ui_updates: {
+          title: "نظام التحديث التلقائي من GitHub",
+          body: "يتحقق التطبيق تلقائياً وبلطف من توفر إصدارات جديدة مع عرض ملخص الميزات والتنزيل المباشر بضغطة زر لتبقى دائماً على أحدث نسخة."
         },
         ui_fps: {
           title: "سلاسة 60fps وبنية حديثة",
@@ -2909,30 +3102,32 @@
         }
       }
 
-      fetch(RELEASE_API_URL, { headers: { Accept: "application/vnd.github+json" } })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json();
-        })
-        .then(function (release) {
-          var tag = typeof release.tag_name === "string" && release.tag_name.trim()
-            ? release.tag_name.trim()
-            : null;
-          var assets = Array.isArray(release.assets) ? release.assets : [];
-          var apkAsset =
-            assets.find(function (a) { return a && typeof a.name === "string" && a.name.toLowerCase() === "sada.apk"; }) ||
-            assets.find(function (a) { return a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"); });
+      try {
+        fetch(RELEASE_API_URL, { headers: { Accept: "application/vnd.github+json" } })
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (release) {
+            var tag = typeof release.tag_name === "string" && release.tag_name.trim()
+              ? release.tag_name.trim()
+              : null;
+            var assets = Array.isArray(release.assets) ? release.assets : [];
+            var apkAsset =
+              assets.find(function (a) { return a && typeof a.name === "string" && a.name.toLowerCase() === "sada.apk"; }) ||
+              assets.find(function (a) { return a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"); });
 
-          var url = (apkAsset && apkAsset.browser_download_url) ? apkAsset.browser_download_url : DEFAULT_APK_URL;
-          var sizeStr = apkAsset ? formatSizeMB(apkAsset.size) : null;
-          applyReleaseInfo(tag, sizeStr, url);
-        })
-        .catch(function () {
-          applyReleaseInfo(null, null, DEFAULT_APK_URL);
-        });
+            var url = (apkAsset && apkAsset.browser_download_url) ? apkAsset.browser_download_url : DEFAULT_APK_URL;
+            var sizeStr = apkAsset ? formatSizeMB(apkAsset.size) : null;
+            applyReleaseInfo(tag, sizeStr, url);
+          })
+          .catch(function () {
+            applyReleaseInfo(null, null, DEFAULT_APK_URL);
+          });
+      } catch (_) {
+        applyReleaseInfo(null, null, DEFAULT_APK_URL);
+      }
     })();
   </script>
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
