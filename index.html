@@ -156,6 +156,13 @@ html[data-theme="cream"] {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 html {
@@ -193,6 +200,39 @@ a {
 button, input {
   font-family: inherit;
   color: inherit;
+}
+
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+button,
+.btn,
+.world-tab,
+.world-stage-panel,
+.preview-board,
+.preview-mushaf,
+.preview-audio-bar,
+.preview-btn-pill,
+.preview-list-item,
+.preview-play-btn,
+.vault-eq-card,
+.vault-bio-card,
+.story-card-preview,
+.radar-stage,
+.radar-svg,
+.hero-canvas,
+.studio-wave-canvas,
+canvas,
+.fader-row,
+.studio-slider,
+.studio-dock,
+.theme-swatch,
+.lite-toggle {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 img, svg, canvas {
@@ -1707,6 +1747,10 @@ html[data-theme="cream"] .world-stage-panel {
 
 /* Audio Source Selector Strip */
 .audio-source-bar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1738,8 +1782,9 @@ html[data-theme="cream"] .world-stage-panel {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  flex: 1;
+  flex: 1 1 0%;
   min-width: min(100%, 440px);
+  max-width: 100%;
 }
 
 .audio-source-btn {
@@ -1747,6 +1792,7 @@ html[data-theme="cream"] .world-stage-panel {
   align-items: center;
   justify-content: center;
   gap: 6px;
+  min-width: 0;
   min-height: 40px;
   padding: 6px 12px;
   border-radius: 11px;
@@ -1788,6 +1834,10 @@ html[data-theme="cream"] .world-stage-panel {
 
 /* Live Oscilloscope Bar */
 .oscilloscope-bar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border-radius: var(--radius-md);
   border: 1px solid var(--hairline);
   background: var(--surface);
@@ -1797,6 +1847,7 @@ html[data-theme="cream"] .world-stage-panel {
 
 .studio-wave-canvas {
   width: 100%;
+  max-width: 100%;
   height: 92px;
   display: block;
 }
@@ -1805,9 +1856,12 @@ html[data-theme="cream"] .world-stage-panel {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--hairline);
+  width: 100%;
+  min-width: 0;
 }
 
 .osc-chip {
+  min-width: 0;
   padding: 11px 16px;
   display: flex;
   align-items: center;
@@ -1829,10 +1883,16 @@ html[data-theme="cream"] .world-stage-panel {
   color: var(--ink);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* 3-Instrument Console */
 .studio-console {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
@@ -1840,6 +1900,10 @@ html[data-theme="cream"] .world-stage-panel {
 }
 
 .instrument-panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   border-radius: var(--radius-lg);
   border: 1px solid var(--hairline);
   background: var(--surface);
@@ -1850,11 +1914,23 @@ html[data-theme="cream"] .world-stage-panel {
   gap: 18px;
 }
 
+.instrument-panel > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .instrument-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.instrument-head > div:first-child {
+  min-width: 0;
+  flex: 1 1 0%;
 }
 
 .instrument-head h3 {
@@ -1899,7 +1975,7 @@ html[data-theme="cream"] .world-stage-panel {
 .radar-stage {
   position: relative;
   width: 100%;
-  max-width: 260px;
+  max-width: min(260px, 100%);
   aspect-ratio: 1;
   margin-inline: auto;
   border-radius: 50%;
@@ -1997,15 +2073,18 @@ html[data-theme="cream"] .world-stage-panel {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .meter-row {
   display: grid;
-  grid-template-columns: 102px 1fr;
+  grid-template-columns: 102px minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   font-size: 0.76rem;
   color: var(--muted);
+  min-width: 0;
 }
 
 .meter-track {
@@ -2013,6 +2092,7 @@ html[data-theme="cream"] .world-stage-panel {
   border-radius: 99px;
   background: rgba(var(--ink-rgb), 0.09);
   overflow: hidden;
+  min-width: 0;
 }
 
 .meter-fill {
@@ -2022,24 +2102,33 @@ html[data-theme="cream"] .world-stage-panel {
   transition: width 0.08s linear;
 }
 
-/* Instrument B: Nature Mixer + DSP */
+/* Instrument B: Nature Mixer + Audio Effects */
 .nature-faders {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
 }
 
 .fader-row {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
 }
 
 .fader-info {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-size: 0.84rem;
+  min-width: 0;
+  width: 100%;
 }
 
 .fader-label {
@@ -2048,10 +2137,12 @@ html[data-theme="cream"] .world-stage-panel {
   gap: 8px;
   color: var(--ink);
   font-weight: 500;
+  min-width: 0;
 }
 
 .fader-label svg {
   color: var(--accent);
+  flex-shrink: 0;
 }
 
 .fader-val {
@@ -2059,12 +2150,15 @@ html[data-theme="cream"] .world-stage-panel {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   direction: ltr;
+  flex-shrink: 0;
 }
 
 .studio-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   height: 6px;
   border-radius: 99px;
   background: rgba(var(--ink-rgb), 0.14);
@@ -2130,6 +2224,8 @@ html[data-theme="cream"] .world-stage-panel {
   gap: 8px;
   padding-top: 12px;
   border-top: 1px solid var(--hairline);
+  width: 100%;
+  min-width: 0;
 }
 
 .studio-eq-row {
@@ -2137,10 +2233,12 @@ html[data-theme="cream"] .world-stage-panel {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
 }
 
 .studio-eq-btn {
-  flex: 1;
+  min-width: 0;
   min-height: 34px;
   padding: 4px 8px;
   border-radius: 10px;
@@ -2167,9 +2265,11 @@ html[data-theme="cream"] .world-stage-panel {
 .dsp-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-width: 0;
   min-height: 38px;
-  padding: 6px 12px;
+  padding: 6px 10px;
   border-radius: 10px;
   border: 1px solid var(--hairline);
   background: var(--surface-2);
@@ -2201,6 +2301,8 @@ html[data-theme="cream"] .world-stage-panel {
 /* Instrument C: Story Card Visual Preview (9:16 vs 1:1) */
 .ratio-switch {
   display: inline-flex;
+  flex: 0 0 auto;
+  align-self: flex-start;
   padding: 3px;
   border-radius: 999px;
   border: 1px solid var(--hairline);
@@ -2229,6 +2331,9 @@ html[data-theme="cream"] .world-stage-panel {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 278px;
   padding: 6px;
 }
@@ -2240,6 +2345,7 @@ html[data-theme="cream"] .world-stage-panel {
   --sc-bg-1: #0b2b21;
   --sc-bg-2: #04110d;
   position: relative;
+  max-width: 100%;
   border-radius: 22px;
   border: 1px solid rgba(var(--sc-accent-rgb), 0.5);
   background:
@@ -2284,12 +2390,12 @@ html[data-theme="cream"] .world-stage-panel {
 }
 
 .story-card-preview.ratio-9-16 {
-  width: 186px;
+  width: min(186px, 100%);
   min-height: 304px;
 }
 
 .story-card-preview.ratio-1-1 {
-  width: 256px;
+  width: min(256px, 100%);
   min-height: 256px;
 }
 
@@ -2417,11 +2523,16 @@ html[data-theme="cream"] .world-stage-panel {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .story-quote-input {
-  flex: 1;
+  flex: 1 1 0%;
+  width: 100%;
   min-width: 0;
+  max-width: 100%;
   min-height: 36px;
   padding: 6px 11px;
   border-radius: 10px;
@@ -2477,6 +2588,9 @@ html[data-theme="cream"] .world-stage-panel {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .story-presets-label {
@@ -2486,17 +2600,23 @@ html[data-theme="cream"] .world-stage-panel {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
 }
 
 .story-presets {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
+  width: 100%;
+  min-width: 0;
 }
 
 .story-preset-pill {
-  flex: 1;
+  flex: 1 1 0%;
+  min-width: 0;
   min-height: 36px;
-  padding: 4px 6px;
+  padding: 5px 6px;
   border-radius: 10px;
   border: 1px solid var(--hairline);
   background: var(--surface-2);
@@ -2504,6 +2624,7 @@ html[data-theme="cream"] .world-stage-panel {
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
+  line-height: 1.3;
   transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 }
 
@@ -2978,14 +3099,14 @@ html[data-lite="true"] .manifesto-word {
     grid-column: 1 / -1;
   }
   .worlds-stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .worlds-rail {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .install-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3021,21 +3142,85 @@ html[data-lite="true"] .manifesto-word {
   }
   .audio-source-pills {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+    width: 100%;
   }
   .studio-console {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .instrument-story {
     grid-column: auto;
   }
   .worlds-rail {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .stage-capabilities {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .vault-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .audio-source-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    gap: 10px;
+  }
+  .audio-source-btn {
+    padding: 6px 8px;
+    font-size: 0.76rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .osc-chip {
+    padding: 9px 10px;
+    font-size: 0.74rem;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  .instrument-panel {
+    padding: 16px;
+    border-radius: 22px;
+    gap: 16px;
+  }
+  .instrument-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .instrument-head > div:first-child {
+    flex: 1 1 170px;
+  }
+  .meter-row {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .mixer-audio-hint {
+    flex-wrap: wrap;
+  }
+  .dsp-chip {
+    padding: 6px 8px;
+    font-size: 0.73rem;
+    gap: 6px;
+  }
+  .story-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .story-preset-pill {
+    padding: 6px 4px;
+    font-size: 0.72rem;
+  }
+  .story-editor-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .story-swatches {
+    justify-content: flex-start;
   }
 }
 
@@ -3110,7 +3295,7 @@ html[data-lite="true"] .manifesto-word {
     min-height: 34px;
   }
   .story-card-preview.ratio-1-1 {
-    width: 248px;
+    width: min(248px, 100%);
     min-height: 248px;
     padding: 15px;
   }
@@ -3166,7 +3351,7 @@ html[data-lite="true"] .manifesto-word {
       <a href="#install" class="drawer-link">خطوات التثبيت وآخر إصدار</a>
       <a href="https://github.com/ABDO-A-E/sada/releases/latest/download/Sada.apk" class="btn btn-primary btn-lg drawer-cta" data-download-link>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-        <span>تنزيل Sada.apk (<span data-release-tag>v2.2.1</span>)</span>
+        <span>تحميل صدى <span data-release-tag>v2.2.1</span> الآن</span>
       </a>
     </div>
   </div>
@@ -3183,7 +3368,7 @@ html[data-lite="true"] .manifesto-word {
         <div class="hero-main">
           <div class="release-pill appear" style="--d: 0.08s">
             <span class="release-dot" aria-hidden="true"></span>
-            <span class="release-chip">أندرويد أصلي · Kotlin + Media3</span>
+            <span class="release-chip">تطبيق أندرويد مجاني · بدون إعلانات</span>
             <span class="release-sep" aria-hidden="true"></span>
             <span class="release-telemetry">
               <strong data-release-tag>v2.2.1</strong>
@@ -3207,8 +3392,8 @@ html[data-lite="true"] .manifesto-word {
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>
               </span>
               <span class="btn-label-stack">
-                <span class="btn-label-main">تحميل مباشر لملف APK</span>
-                <span class="btn-label-sub">الإصدار <span data-release-tag>v2.2.1</span> · حجم <span data-release-size>11.7 MB</span> · مجاني تماماً</span>
+                <span class="btn-label-main">تحميل صدى <span data-release-tag>v2.2.1</span> الآن</span>
+                <span class="btn-label-sub">للأندرويد · حجم <span data-release-size>11.7 MB</span> · مجاني تماماً</span>
               </span>
             </a>
 
@@ -3270,17 +3455,17 @@ html[data-lite="true"] .manifesto-word {
     <section class="manifesto-section" aria-label="فلسفة صدى">
       <div class="container">
         <p class="manifesto-text" id="manifesto-text">
-          صُمم صدى ليعيد للاستماع هيبته وهدوءه. لا نوافذ منبثقة تقاطع آية أو فصلاً من كتاب، ولا اشتراكات مقفلة خلف الأساسيات. بنية أصلية بـ Kotlin و Jetpack Compose ومحرك Media3 تمنحك استجابة فورية وخصوصية تبقى على جهازك وحده.
+          صُمم صدى ليعيد للاستماع هيبته وهدوءه. لا نوافذ منبثقة تقاطع آية أو فصلاً من كتاب، ولا اشتراكات مقفلة خلف الأساسيات. تجربة صوتية سلسة وسريعة الاستجابة، تحفظ خصوصيتك الكاملة وتبقى ملفاتك على جهازك وحده.
         </p>
 
         <dl class="architecture-strip">
           <div class="arch-item">
-            <dt>البنية البرمجية</dt>
-            <dd>Kotlin &amp; Jetpack Compose</dd>
+            <dt>تجربة متكاملة</dt>
+            <dd>٤ عوالم صوتية في تطبيق واحد</dd>
           </div>
           <div class="arch-item">
-            <dt>محرك التشغيل</dt>
-            <dd>Media3 / ExoPlayer</dd>
+            <dt>الخصوصية والأوفلاين</dt>
+            <dd>خزنة بالبصمة وتشغيل بدون إنترنت</dd>
           </div>
           <div class="arch-item">
             <dt>الإعلانات والتتبع</dt>
@@ -3377,7 +3562,7 @@ html[data-lite="true"] .manifesto-word {
         <div class="studio-header">
           <div>
             <h2 id="studio-heading" class="section-title">معمل محرك الصوت التفاعلي</h2>
-            <p class="section-sub">حرّك نقطة الصوت في الرادار المحيطي، امزج أصوات الطبيعة الحقيقية، وجرّب مؤثرات المعالج الصوتي والـ EQ مباشرة.</p>
+            <p class="section-sub">حرّك نقطة الصوت في الرادار المحيطي، امزج أصوات الطبيعة الحقيقية، وجرّب المؤثرات الصوتية ومعادل الصوت مباشرة.</p>
           </div>
           <button type="button" class="btn btn-audio-toggle" id="synth-toggle" aria-pressed="false">
             <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -3467,12 +3652,12 @@ html[data-lite="true"] .manifesto-word {
             </div>
           </div>
 
-          <!-- Instrument B: Ambient Nature Mixer + Real DSP & EQ -->
+          <!-- Instrument B: Ambient Nature Mixer + Audio Effects & EQ -->
           <div class="instrument-panel instrument-mixer">
             <div class="instrument-head">
               <div>
-                <h3>مازج الطبيعة ومعالج DSP</h3>
-                <p>امزج تسجيلات المطر والنار والرياح والليل وتحكم بالصدى والـ EQ.</p>
+                <h3>مازج الطبيعة والمؤثرات الصوتية</h3>
+                <p>امزج تسجيلات المطر والنار والرياح والليل وتحكم بالصدى ومعادل الصوت.</p>
               </div>
               <button type="button" class="text-reset-btn" id="mixer-reset-btn">إعادة ضبط</button>
             </div>
@@ -3638,7 +3823,7 @@ html[data-lite="true"] .manifesto-word {
               <li class="install-step">
                 <span class="step-num">١</span>
                 <div class="step-body">
-                  <h3>نزّل ملف Sada.apk المباشر</h3>
+                  <h3>حمّل تطبيق صدى مباشرة</h3>
                   <p>اضغط على زر التحميل لتحصل فوراً على أحدث نسخة مستقرة (<span data-release-tag>v2.2.1</span>) بحجم <span data-release-size>11.7 MB</span>.</p>
                 </div>
               </li>
@@ -3693,14 +3878,14 @@ html[data-lite="true"] .manifesto-word {
                 <a href="https://github.com/ABDO-A-E/sada/releases/latest" target="_blank" rel="noopener noreferrer" id="release-github-link">عرض على GitHub</a>
               </div>
               <ul class="release-notes-list" id="release-notes-list">
-                <li>تحسينات في محرك Media3 وثبات التشغيل في الخلفية.</li>
+                <li>تحسينات في جودة الصوت وثبات التشغيل في الخلفية.</li>
                 <li>تطوير تجربة القراءة والتفسير أوفلاين ومخطط الختمة الذكية.</li>
                 <li>صقل واجهة كروت ستوري والمشاركة المباشرة Share to Sada.</li>
               </ul>
             </div>
 
             <a href="https://github.com/ABDO-A-E/sada/releases/latest/download/Sada.apk" class="btn btn-primary btn-full" data-download-link>
-              <span>تنزيل Sada.apk الآن</span>
+              <span>تحميل صدى <span data-release-tag>v2.2.1</span> الآن</span>
               <span class="btn-meta" data-release-size>11.7 MB</span>
             </a>
           </aside>
@@ -3725,7 +3910,7 @@ html[data-lite="true"] .manifesto-word {
             <span class="btn-icon-circle" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>
             </span>
-            <span>تحميل صدى <span data-release-tag>v2.2.1</span> للأندرويد</span>
+            <span>تحميل صدى <span data-release-tag>v2.2.1</span> الآن</span>
           </a>
           <a href="https://github.com/ABDO-A-E/sada" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-hero">
             <span>صفحة المشروع على GitHub</span>
