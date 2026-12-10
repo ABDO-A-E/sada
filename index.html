@@ -31,7 +31,15 @@
   <!-- Zero-flash theme restoration -->
   <script>
     (function () {
-      var themes = { oled: "#000000", emerald: "#071410", navy: "#0b1221", cream: "#f6f4ee" };
+      var themes = {
+        oled: "#000000",
+        emerald: "#071410",
+        navy: "#0b1221",
+        cream: "#f6f4ee",
+        burgundy: "#18090f",
+        monochrome: "#0b0b0c",
+        white: "#ffffff"
+      };
       try {
         var saved = localStorage.getItem("sada_theme");
         if (saved && themes[saved]) {
@@ -66,7 +74,7 @@
   <style>
 /* ==========================================================================
    SADA (صدى) — Nocturnal Acoustic Studio & Editorial Arabic Architecture
-   Self-Contained Single-File Build · Four Palettes · Rich World Accents
+   Self-Contained Single-File Build · Seven Palettes · Rich World Accents
    ========================================================================== */
 
 :root,
@@ -149,6 +157,61 @@ html[data-theme="cream"] {
   --hairline: rgba(17, 21, 31, 0.13);
   --hairline-strong: rgba(17, 21, 31, 0.25);
   --shadow-soft: 0 18px 46px rgba(17, 21, 31, 0.09);
+}
+
+html[data-theme="burgundy"] {
+  --bg: #18090f;
+  --bg-rgb: 24, 9, 15;
+  --surface: #261018;
+  --surface-2: #321620;
+  --surface-glass: rgba(28, 11, 18, 0.84);
+  --ink: #f7eff1;
+  --ink-rgb: 247, 239, 241;
+  --muted: #d9c5cb;
+  --subtle: #bea3ac;
+  --accent: #d65a76;
+  --accent-rgb: 214, 90, 118;
+  --accent-secondary: #efe0c9;
+  --accent-ink: #18090f;
+  --hairline: rgba(239, 224, 201, 0.16);
+  --hairline-strong: rgba(239, 224, 201, 0.3);
+  --shadow-soft: 0 24px 60px rgba(10, 2, 6, 0.62);
+}
+
+html[data-theme="monochrome"] {
+  --bg: #0b0b0c;
+  --bg-rgb: 11, 11, 12;
+  --surface: #161618;
+  --surface-2: #202024;
+  --surface-glass: rgba(18, 18, 20, 0.84);
+  --ink: #ffffff;
+  --ink-rgb: 255, 255, 255;
+  --muted: #a1a1a6;
+  --subtle: #8e8e93;
+  --accent: #ffffff;
+  --accent-rgb: 255, 255, 255;
+  --accent-ink: #0b0b0c;
+  --hairline: rgba(255, 255, 255, 0.13);
+  --hairline-strong: rgba(255, 255, 255, 0.26);
+  --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="white"] {
+  --bg: #ffffff;
+  --bg-rgb: 255, 255, 255;
+  --surface: #f3f4f6;
+  --surface-2: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.9);
+  --ink: #111113;
+  --ink-rgb: 17, 17, 19;
+  --muted: #4b5563;
+  --subtle: #6b7280;
+  --accent: #111113;
+  --accent-rgb: 17, 17, 19;
+  --accent-ink: #ffffff;
+  --hairline: rgba(17, 17, 19, 0.12);
+  --hairline-strong: rgba(17, 17, 19, 0.24);
+  --shadow-soft: 0 18px 46px rgba(17, 17, 19, 0.08);
 }
 
 /* Base Reset */
@@ -254,8 +317,9 @@ img, svg, canvas {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-html[data-theme="cream"] .grain-layer {
-  opacity: 0.025;
+html[data-theme="cream"] .grain-layer,
+html[data-theme="white"] .grain-layer {
+  opacity: 0.022;
 }
 
 .container {
@@ -539,8 +603,13 @@ body.menu-open .mobile-drawer {
   flex-shrink: 0;
 }
 
-html[data-theme="cream"] .btn-primary .btn-icon-circle {
+html[data-theme="cream"] .btn-primary .btn-icon-circle,
+html[data-theme="white"] .btn-primary .btn-icon-circle {
   background: rgba(255, 255, 255, 0.2);
+}
+
+html[data-theme="burgundy"] .btn-primary {
+  border-color: rgba(239, 224, 201, 0.28);
 }
 
 .btn-label-stack {
@@ -714,7 +783,8 @@ html[data-theme="cream"] .btn-primary .btn-icon-circle {
   box-shadow: 0 16px 44px rgba(0, 0, 0, 0.28);
 }
 
-html[data-theme="cream"] .hero-console {
+html[data-theme="cream"] .hero-console,
+html[data-theme="white"] .hero-console {
   box-shadow: 0 12px 32px rgba(17, 21, 31, 0.08);
 }
 
@@ -792,10 +862,14 @@ html[data-theme="cream"] .hero-console {
   --p-secondary: #6f92ff;
 }
 
-html[data-theme="cream"] .preset-btn[data-hero-preset="quran"] { --p-accent: #047857; --p-accent-rgb: 4, 120, 87; }
-html[data-theme="cream"] .preset-btn[data-hero-preset="books"] { --p-accent: #b45309; --p-accent-rgb: 180, 83, 9; }
-html[data-theme="cream"] .preset-btn[data-hero-preset="music"] { --p-accent: #be123c; --p-accent-rgb: 190, 18, 60; }
-html[data-theme="cream"] .preset-btn[data-hero-preset="engine"] { --p-accent: #0369a1; --p-accent-rgb: 3, 105, 161; }
+html[data-theme="cream"] .preset-btn[data-hero-preset="quran"],
+html[data-theme="white"] .preset-btn[data-hero-preset="quran"] { --p-accent: #047857; --p-accent-rgb: 4, 120, 87; }
+html[data-theme="cream"] .preset-btn[data-hero-preset="books"],
+html[data-theme="white"] .preset-btn[data-hero-preset="books"] { --p-accent: #b45309; --p-accent-rgb: 180, 83, 9; }
+html[data-theme="cream"] .preset-btn[data-hero-preset="music"],
+html[data-theme="white"] .preset-btn[data-hero-preset="music"] { --p-accent: #be123c; --p-accent-rgb: 190, 18, 60; }
+html[data-theme="cream"] .preset-btn[data-hero-preset="engine"],
+html[data-theme="white"] .preset-btn[data-hero-preset="engine"] { --p-accent: #0369a1; --p-accent-rgb: 3, 105, 161; }
 
 .preset-btn {
   display: flex;
@@ -1026,7 +1100,9 @@ html[data-theme="cream"] .preset-btn[data-hero-preset="engine"] { --p-accent: #0
 
 /* High-contrast light theme refinements for all 4 world accents */
 html[data-theme="cream"] .world-tab[data-world="quran"],
-html[data-theme="cream"] .world-stage-panel[data-active-world="quran"] {
+html[data-theme="cream"] .world-stage-panel[data-active-world="quran"],
+html[data-theme="white"] .world-tab[data-world="quran"],
+html[data-theme="white"] .world-stage-panel[data-active-world="quran"] {
   --w-accent: #059669;
   --w-accent-rgb: 5, 150, 105;
   --w-secondary: #b45309;
@@ -1034,7 +1110,9 @@ html[data-theme="cream"] .world-stage-panel[data-active-world="quran"] {
 }
 
 html[data-theme="cream"] .world-tab[data-world="books"],
-html[data-theme="cream"] .world-stage-panel[data-active-world="books"] {
+html[data-theme="cream"] .world-stage-panel[data-active-world="books"],
+html[data-theme="white"] .world-tab[data-world="books"],
+html[data-theme="white"] .world-stage-panel[data-active-world="books"] {
   --w-accent: #d97706;
   --w-accent-rgb: 217, 119, 6;
   --w-secondary: #b45309;
@@ -1042,7 +1120,9 @@ html[data-theme="cream"] .world-stage-panel[data-active-world="books"] {
 }
 
 html[data-theme="cream"] .world-tab[data-world="youtube"],
-html[data-theme="cream"] .world-stage-panel[data-active-world="youtube"] {
+html[data-theme="cream"] .world-stage-panel[data-active-world="youtube"],
+html[data-theme="white"] .world-tab[data-world="youtube"],
+html[data-theme="white"] .world-stage-panel[data-active-world="youtube"] {
   --w-accent: #e11d48;
   --w-accent-rgb: 225, 29, 72;
   --w-secondary: #be123c;
@@ -1050,7 +1130,9 @@ html[data-theme="cream"] .world-stage-panel[data-active-world="youtube"] {
 }
 
 html[data-theme="cream"] .world-tab[data-world="vault"],
-html[data-theme="cream"] .world-stage-panel[data-active-world="vault"] {
+html[data-theme="cream"] .world-stage-panel[data-active-world="vault"],
+html[data-theme="white"] .world-tab[data-world="vault"],
+html[data-theme="white"] .world-stage-panel[data-active-world="vault"] {
   --w-accent: #0284c7;
   --w-accent-rgb: 2, 132, 199;
   --w-secondary: #2b59c3;
@@ -1131,7 +1213,8 @@ html[data-theme="cream"] .world-stage-panel[data-active-world="vault"] {
   box-shadow: 0 4px 16px rgba(var(--w-accent-rgb), 0.38);
 }
 
-html[data-theme="cream"] .world-tab.is-active .world-tab-icon {
+html[data-theme="cream"] .world-tab.is-active .world-tab-icon,
+html[data-theme="white"] .world-tab.is-active .world-tab-icon {
   color: #ffffff;
 }
 
@@ -1160,7 +1243,8 @@ html[data-theme="cream"] .world-tab.is-active .world-tab-icon {
   transition: border-color 0.35s var(--ease-ui);
 }
 
-html[data-theme="cream"] .world-stage-panel {
+html[data-theme="cream"] .world-stage-panel,
+html[data-theme="white"] .world-stage-panel {
   box-shadow: 0 14px 36px rgba(17, 21, 31, 0.08);
 }
 
@@ -2961,6 +3045,15 @@ html[data-theme="cream"] .world-stage-panel {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.dock-swatches::-webkit-scrollbar {
+  display: none;
 }
 
 .theme-swatch {
@@ -2968,14 +3061,16 @@ html[data-theme="cream"] .world-stage-panel {
   align-items: center;
   gap: 6px;
   min-height: 36px;
-  padding: 0 11px;
+  padding: 0 10px;
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--muted);
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
@@ -3002,6 +3097,9 @@ html[data-theme="cream"] .world-stage-panel {
 .swatch-emerald { background: linear-gradient(135deg, #071410 50%, #e5c158 50%); }
 .swatch-navy { background: linear-gradient(135deg, #0b1221 50%, #7dd3fc 50%); }
 .swatch-cream { background: linear-gradient(135deg, #f6f4ee 50%, #2b59c3 50%); border-color: rgba(17, 21, 31, 0.35); }
+.swatch-burgundy { background: linear-gradient(135deg, #18090f 50%, #d65a76 50%); border-color: rgba(239, 224, 201, 0.55); }
+.swatch-monochrome { background: linear-gradient(135deg, #0b0b0c 50%, #ffffff 50%); border-color: rgba(255, 255, 255, 0.45); }
+.swatch-white { background: linear-gradient(135deg, #ffffff 50%, #111113 50%); border-color: rgba(17, 17, 19, 0.38); }
 
 .dock-divider {
   width: 1px;
@@ -3321,7 +3419,7 @@ html[data-lite="true"] .manifesto-word {
           <img src="icon.png" onerror="this.onerror=null;this.src='https://sada-player.vercel.app/icon.png?v=2';" alt="أيقونة تطبيق صدى" width="32" height="32" class="brand-icon" />
         </span>
         <span class="brand-word">صدى</span>
-        <span class="brand-version" data-release-tag>v2.2.1</span>
+        <span class="brand-version" data-release-tag>v2.6.0</span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي">
@@ -3351,7 +3449,7 @@ html[data-lite="true"] .manifesto-word {
       <a href="#install" class="drawer-link">خطوات التثبيت وآخر إصدار</a>
       <a href="https://github.com/ABDO-A-E/sada/releases/latest/download/Sada.apk" class="btn btn-primary btn-lg drawer-cta" data-download-link>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-        <span>تحميل صدى <span data-release-tag>v2.2.1</span> الآن</span>
+        <span>تحميل صدى <span data-release-tag>v2.6.0</span> الآن</span>
       </a>
     </div>
   </div>
@@ -3371,7 +3469,7 @@ html[data-lite="true"] .manifesto-word {
             <span class="release-chip">تطبيق أندرويد مجاني · بدون إعلانات</span>
             <span class="release-sep" aria-hidden="true"></span>
             <span class="release-telemetry">
-              <strong data-release-tag>v2.2.1</strong>
+              <strong data-release-tag>v2.6.0</strong>
               <span class="telemetry-div" aria-hidden="true">/</span>
               <span data-release-size>11.7 MB</span>
             </span>
@@ -3383,7 +3481,7 @@ html[data-lite="true"] .manifesto-word {
           </h1>
 
           <p class="hero-lede appear" style="--d: 0.44s">
-            القرآن الكريم وموسوعته، مكتبة الكتب الصوتية، يوتيوب ميوزك والبودكاست، ومعالج صوت محيطي 3D/8D بخزنة خاصة — في تطبيق أندرويد مجاني بالكامل وخالٍ من أي إعلان.
+            القرآن الكريم وموسوعته، مكتبة الكتب الصوتية، يوتيوب ميوزك والبودكاست، ومعالج صوت محيطي 3D/8D بسبعة ثيمات وودجت تفاعلية — في تطبيق أندرويد مجاني بالكامل وخالٍ من أي إعلان.
           </p>
 
           <div class="hero-cta-row appear" style="--d: 0.56s">
@@ -3392,7 +3490,7 @@ html[data-lite="true"] .manifesto-word {
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>
               </span>
               <span class="btn-label-stack">
-                <span class="btn-label-main">تحميل صدى <span data-release-tag>v2.2.1</span> الآن</span>
+                <span class="btn-label-main">تحميل صدى <span data-release-tag>v2.6.0</span> الآن</span>
                 <span class="btn-label-sub">للأندرويد · حجم <span data-release-size>11.7 MB</span> · مجاني تماماً</span>
               </span>
             </a>
@@ -3460,20 +3558,20 @@ html[data-lite="true"] .manifesto-word {
 
         <dl class="architecture-strip">
           <div class="arch-item">
-            <dt>تجربة متكاملة</dt>
-            <dd>٤ عوالم صوتية في تطبيق واحد</dd>
+            <dt>الودجت التفاعلية (٣ مقاسات)</dt>
+            <dd>مصغّر، متكامل، ولوحة العوالم السريعة بـ ٧ ثيمات</dd>
           </div>
           <div class="arch-item">
-            <dt>الخصوصية والأوفلاين</dt>
-            <dd>خزنة بالبصمة وتشغيل بدون إنترنت</dd>
+            <dt>القرآن والبث المباشر</dt>
+            <dd>تزامن كلمة بكلمة وأكثر من ١٨٠ إذاعة مستقرة</dd>
           </div>
           <div class="arch-item">
-            <dt>الإعلانات والتتبع</dt>
-            <dd>صفر إعلانات للأبد</dd>
+            <dt>الخصوصية وتوفير الباقة</dt>
+            <dd>نسخ احتياطي شامل وتوفير تلقائي على بيانات الهاتف</dd>
           </div>
           <div class="arch-item">
             <dt>آخر إصدار مباشر</dt>
-            <dd><span data-release-tag>v2.2.1</span> · <span data-release-date>متاح الآن</span></dd>
+            <dd><span data-release-tag>v2.6.0</span> · <span data-release-date>متاح الآن</span></dd>
           </div>
         </dl>
       </div>
@@ -3497,9 +3595,9 @@ html[data-lite="true"] .manifesto-word {
                 <span class="world-tab-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="M9 7h6"/><path d="M9 11h4"/></svg>
                 </span>
-                <span class="world-tab-title">عالم القرآن والموسوعة الإسلامية</span>
+                <span class="world-tab-title">عالم القرآن الكريم</span>
               </span>
-              <span class="world-tab-brief">مصحف بأنماط قراءة مريحة، تفسير نصي وصوتي أوفلاين، تحفيظ A-B، ختمة ذكية، وإذاعات 24/7.</span>
+              <span class="world-tab-brief">تزامن دقيق كلمة بكلمة وآية بآية لعشرات القراء، أكثر من ١٨٠ إذاعة مستقرة (منها إذاعة الشيخ حسن صالح)، تفسير الطبري وخواطر الشعراوي، ومخطط الختمة الذكية.</span>
             </button>
 
             <button type="button" class="world-tab" role="tab" aria-selected="false" aria-controls="world-panel" data-world="books">
@@ -3507,9 +3605,9 @@ html[data-lite="true"] .manifesto-word {
                 <span class="world-tab-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9.5 8h5"/><path d="M9.5 12H16"/><path d="M9.5 16H14"/></svg>
                 </span>
-                <span class="world-tab-title">عالم الكتب الصوتية</span>
+                <span class="world-tab-title">الودجت التفاعلية والكتب الصوتية</span>
               </span>
-              <span class="world-tab-brief">مساحة للروايات والفكر تحفظ موضعك وسرعتك وملاحظاتك، مع استيراد مباشر لملفات .m4b والمحلية.</span>
+              <span class="world-tab-brief">٣ مقاسات ودجت للشاشة الرئيسية (مصغّر، متكامل، ولوحة العوالم السريعة) متناسقة تلقائياً مع الـ ٧ ثيمات، مع مشغل كتب صوتية يحفظ موضعك وفصولك وملاحظاتك.</span>
             </button>
 
             <button type="button" class="world-tab" role="tab" aria-selected="false" aria-controls="world-panel" data-world="youtube">
@@ -3519,7 +3617,7 @@ html[data-lite="true"] .manifesto-word {
                 </span>
                 <span class="world-tab-title">يوتيوب ميوزك والبودكاست</span>
               </span>
-              <span class="world-tab-brief">بودكاست عربي مصنّف، تشغيل في الخلفية بلا إعلانات، تحميل أوفلاين معزول، ومشاركة مباشرة Share to Sada.</span>
+              <span class="world-tab-brief">استكشاف وتصنيفات والرائج، بحث مصنّف، مزامنة كاملة للحساب، قراءة التعليقات، ومشاركة أي مقطع كملف صوتي حقيقي بلا إعلانات.</span>
             </button>
 
             <button type="button" class="world-tab" role="tab" aria-selected="false" aria-controls="world-panel" data-world="vault">
@@ -3527,9 +3625,9 @@ html[data-lite="true"] .manifesto-word {
                 <span class="world-tab-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
                 </span>
-                <span class="world-tab-title">محرك الصوت والخزنة الخاصة</span>
+                <span class="world-tab-title">الاستقرار، الخصوصية وتوفير الباقة</span>
               </span>
-              <span class="world-tab-brief">معادل EQ، استخراج الصوت من الفيديو، خزنة محمية بالبصمة، وضع السكون الليلي، وشاشة «إحصائياتي».</span>
+              <span class="world-tab-brief">ثبات جلسة التشغيل، نسخ احتياطي شامل (خفيف JSON أو شامل بالملفات ZIP)، إحصائيات استماع دائمة، وتوفير الباقة تلقائياً على بيانات الهاتف مع خزنة بالبصمة.</span>
             </button>
           </div>
 
@@ -3542,10 +3640,10 @@ html[data-lite="true"] .manifesto-word {
             <div class="stage-details">
               <div class="stage-header-row">
                 <h3 class="stage-world-title" id="world-title">عالم القرآن الكريم والموسوعة الإسلامية</h3>
-                <span class="stage-world-badge" id="world-badge">تفسير وتحفيظ أوفلاين</span>
+                <span class="stage-world-badge" id="world-badge">تزامن كلمة بكلمة · +١٨٠ إذاعة</span>
               </div>
               <p class="stage-world-copy" id="world-copy">
-                تجربة قرآنية هادئة تجمع جمال المصحف الشريف بأدوات الحفظ والمراجعة اليومية في مكان واحد دون تشتيت.
+                تجربة قرآنية هادئة تجمع التزامن الدقيق كلمة بكلمة وآية بآية لعشرات القراء مع أكثر من ١٨٠ إذاعة مستقرة، ومكتبة تفسير أوفلاين تضم تفسير الطبري وخواطر الشعراوي.
               </p>
               <ul class="stage-capabilities" id="world-capabilities"></ul>
             </div>
@@ -3824,7 +3922,7 @@ html[data-lite="true"] .manifesto-word {
                 <span class="step-num">١</span>
                 <div class="step-body">
                   <h3>حمّل تطبيق صدى مباشرة</h3>
-                  <p>اضغط على زر التحميل لتحصل فوراً على أحدث نسخة مستقرة (<span data-release-tag>v2.2.1</span>) بحجم <span data-release-size>11.7 MB</span>.</p>
+                  <p>اضغط على زر التحميل لتحصل فوراً على أحدث نسخة مستقرة (<span data-release-tag>v2.6.0</span>) بحجم <span data-release-size>11.7 MB</span>.</p>
                 </div>
               </li>
               <li class="install-step">
@@ -3838,7 +3936,7 @@ html[data-lite="true"] .manifesto-word {
                 <span class="step-num">٣</span>
                 <div class="step-body">
                   <h3>افتح صدى واستمتع بكل العوالم</h3>
-                  <p>اختر ثيمك المفضل بين OLED وزمرد وليلي وورقي، وابدأ الاستماع أو الاستيراد فوراً بلا حساب إجباري.</p>
+                  <p>اختر ثيمك المفضل بين ٧ ثيمات متقنة وأضف الودجت للشاشة الرئيسية، وابدأ الاستماع أو الاستيراد فوراً بلا حساب إجباري.</p>
                 </div>
               </li>
             </ol>
@@ -3848,7 +3946,7 @@ html[data-lite="true"] .manifesto-word {
             <div class="release-card-top">
               <div>
                 <span class="release-card-kicker">GitHub Releases · مباشر</span>
-                <h3 class="release-card-version" data-release-tag>v2.2.1</h3>
+                <h3 class="release-card-version" data-release-tag>v2.6.0</h3>
               </div>
               <span class="release-status-pill" id="release-status-pill">جاهز للتحميل</span>
             </div>
@@ -3878,14 +3976,15 @@ html[data-lite="true"] .manifesto-word {
                 <a href="https://github.com/ABDO-A-E/sada/releases/latest" target="_blank" rel="noopener noreferrer" id="release-github-link">عرض على GitHub</a>
               </div>
               <ul class="release-notes-list" id="release-notes-list">
-                <li>تحسينات في جودة الصوت وثبات التشغيل في الخلفية.</li>
-                <li>تطوير تجربة القراءة والتفسير أوفلاين ومخطط الختمة الذكية.</li>
-                <li>صقل واجهة كروت ستوري والمشاركة المباشرة Share to Sada.</li>
+                <li>٣ مقاسات ودجت تفاعلية للشاشة الرئيسية و٣ ثيمات جديدة: بيرجندي، مونوكروم صافي، وأبيض ناصع.</li>
+                <li>تزامن قرآني كلمة بكلمة، أكثر من ١٨٠ إذاعة مستقرة، وتفسير الطبري وخواطر الشعراوي.</li>
+                <li>استكشاف وتصنيفات والرائج والتعليقات في يوتيوب ميوزك مع مشاركة المقاطع كملف صوتي حقيقي.</li>
+                <li>ثبات أعلى لجلسة التشغيل، نسخ احتياطي شامل (JSON أو ZIP)، وتوفير تلقائي للباقة على بيانات الهاتف.</li>
               </ul>
             </div>
 
             <a href="https://github.com/ABDO-A-E/sada/releases/latest/download/Sada.apk" class="btn btn-primary btn-full" data-download-link>
-              <span>تحميل صدى <span data-release-tag>v2.2.1</span> الآن</span>
+              <span>تحميل صدى <span data-release-tag>v2.6.0</span> الآن</span>
               <span class="btn-meta" data-release-size>11.7 MB</span>
             </a>
           </aside>
@@ -3910,7 +4009,7 @@ html[data-lite="true"] .manifesto-word {
             <span class="btn-icon-circle" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg>
             </span>
-            <span>تحميل صدى <span data-release-tag>v2.2.1</span> الآن</span>
+            <span>تحميل صدى <span data-release-tag>v2.6.0</span> الآن</span>
           </a>
           <a href="https://github.com/ABDO-A-E/sada" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-hero">
             <span>صفحة المشروع على GitHub</span>
@@ -3956,6 +4055,18 @@ html[data-lite="true"] .manifesto-word {
         <span class="swatch-dot swatch-cream" aria-hidden="true"></span>
         <span class="swatch-label">ورقي</span>
       </button>
+      <button type="button" class="theme-swatch" role="radio" aria-checked="false" data-set-theme="burgundy" title="بيرجندي دافئ">
+        <span class="swatch-dot swatch-burgundy" aria-hidden="true"></span>
+        <span class="swatch-label">بيرجندي</span>
+      </button>
+      <button type="button" class="theme-swatch" role="radio" aria-checked="false" data-set-theme="monochrome" title="مونوكروم صافي">
+        <span class="swatch-dot swatch-monochrome" aria-hidden="true"></span>
+        <span class="swatch-label">مونوكروم صافي</span>
+      </button>
+      <button type="button" class="theme-swatch" role="radio" aria-checked="false" data-set-theme="white" title="أبيض ناصع">
+        <span class="swatch-dot swatch-white" aria-hidden="true"></span>
+        <span class="swatch-label">أبيض ناصع</span>
+      </button>
     </div>
 
     <span class="dock-divider" aria-hidden="true"></span>
@@ -3985,7 +4096,10 @@ html[data-lite="true"] .manifesto-word {
     oled: { bg: "#000000", accent: "#6f92ff", accentRgb: "111, 146, 255", inkRgb: "245, 247, 251" },
     emerald: { bg: "#071410", accent: "#e5c158", accentRgb: "229, 193, 88", inkRgb: "243, 241, 232" },
     navy: { bg: "#0b1221", accent: "#7dd3fc", accentRgb: "125, 211, 252", inkRgb: "241, 246, 252" },
-    cream: { bg: "#f6f4ee", accent: "#2b59c3", accentRgb: "43, 89, 195", inkRgb: "17, 21, 31" }
+    cream: { bg: "#f6f4ee", accent: "#2b59c3", accentRgb: "43, 89, 195", inkRgb: "17, 21, 31" },
+    burgundy: { bg: "#18090f", accent: "#d65a76", accentRgb: "214, 90, 118", inkRgb: "247, 239, 241" },
+    monochrome: { bg: "#0b0b0c", accent: "#ffffff", accentRgb: "255, 255, 255", inkRgb: "255, 255, 255" },
+    white: { bg: "#ffffff", accent: "#111113", accentRgb: "17, 17, 19", inkRgb: "17, 17, 19" }
   };
 
   const EQ_BAND_FREQS = [60, 230, 910, 3600, 14000];
@@ -4112,7 +4226,7 @@ html[data-lite="true"] .manifesto-word {
   }
 
   /* ------------------------------------------------------------------------
-     2. FOUR-THEME ARCHITECTURE + LITE PERFORMANCE MODE
+     2. SEVEN-THEME ARCHITECTURE + LITE PERFORMANCE MODE
   ------------------------------------------------------------------------ */
   function applyTheme(themeKey) {
     if (!THEME_HEX[themeKey]) return;
@@ -4261,7 +4375,8 @@ html[data-lite="true"] .manifesto-word {
     function drawFrame(isStatic, dt) {
       const palette = THEME_HEX[state.theme] || THEME_HEX.oled;
       const target = HERO_PRESETS[state.heroPreset] || HERO_PRESETS.quran;
-      const waveRgb = state.theme === "cream" ? target.lightRgb : target.rgb;
+      const isLightTheme = state.theme === "cream" || state.theme === "white";
+      const waveRgb = isLightTheme ? target.lightRgb : target.rgb;
 
       const stepDt = isStatic ? 0.016 : dt;
       const smoothK = 1 - Math.exp(-4.2 * stepDt);
@@ -4289,7 +4404,7 @@ html[data-lite="true"] .manifesto-word {
       for (let i = 1; i <= ringCount; i++) {
         const progress = (i / ringCount + (isStatic ? 0 : (t * 0.07) % (1 / ringCount)));
         const r = maxR * (0.28 + progress * 0.92);
-        const alpha = Math.max(0.03, (1 - progress * 0.78) * (state.theme === "cream" ? 0.26 : 0.24));
+        const alpha = Math.max(0.03, (1 - progress * 0.78) * (isLightTheme ? 0.26 : 0.24));
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(${waveRgb}, ${alpha.toFixed(3)})`;
@@ -4428,16 +4543,16 @@ html[data-lite="true"] .manifesto-word {
   const QURAN_ITEMS = [
     {
       label: "سورة الكهف · آية ١٠",
-      tag: "تفسير ميسّر",
+      tag: "تزامن كلمة بكلمة",
       ayah: "«رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا»",
-      tafsir: "التفسير الميسّر (أوفلاين): ربنا امنحنا من عندك رحمة تثبّتنا بها، ويسّر لنا طريق الهداية والرشاد في أمرنا كله.",
+      tafsir: "تفسير الطبري وخواطر الشعراوي (أوفلاين): دعاء الفتية بالرحمة والثبات وتيسير طريق الهداية والرشاد في أمرهم كله.",
       reciter: "الشيخ محمود خليل الحصري",
       time: "01:42 / 03:15",
       pct: 54
     },
     {
       label: "سورة الشرح · آية ٥–٦",
-      tag: "تحفيظ A–B",
+      tag: "تحفيظ ومراجعة",
       ayah: "«فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا»",
       tafsir: "التفسير الميسّر (أوفلاين): فإن مع الضيق والشدة فرجاً وسعة قريبة، وتكرار البشارة تأكيد لطمأنينة القلب.",
       reciter: "الشيخ محمد صديق المنشاوي",
@@ -4445,12 +4560,12 @@ html[data-lite="true"] .manifesto-word {
       pct: 53
     },
     {
-      label: "إذاعة القرآن · القاهرة",
-      tag: "بث مباشر 24/7",
-      ayah: "«إِذَاعَةُ الْقُرْآنِ الْكَرِيمِ مِنَ الْقَاهِرَةِ — تِلَاوَةٌ مُبَاشِرَةٌ»",
-      tafsir: "بث صوتي متواصل بجودة عالية واستهلاك منخفض للبيانات مع استمرار التشغيل عند إغلاق الشاشة.",
-      reciter: "تلاوات نادرة · بث مباشر",
-      time: "LIVE · 128 kbps",
+      label: "إذاعة الشيخ حسن صالح",
+      tag: "+١٨٠ إذاعة 24/7",
+      ayah: "«إِذَاعَةُ الشَّيْخِ حَسَن صَالِح — بَثٌّ مُبَاشِرٌ مُسْتَقِرٌّ»",
+      tafsir: "ضمن أكثر من ١٨٠ إذاعة قرآنية مستقرة على مدار الساعة مع توفير تلقائي للباقة على بيانات الهاتف.",
+      reciter: "تلاوات خاشعة · بث مباشر",
+      time: "LIVE · مستقر",
       pct: 100
     }
   ];
@@ -4517,54 +4632,54 @@ html[data-lite="true"] .manifesto-word {
   const WORLDS_META = {
     quran: {
       title: "عالم القرآن الكريم والموسوعة الإسلامية",
-      badge: "زمرد وذهب · أوفلاين بالكامل",
-      copy: "مصحف متكامل بأنماط قراءة مريحة للعين، وتفسير نصي وصوتي يعمل دون إنترنت، وأدوات تحفيظ دقيقة تساعدك على الثبات والمراجعة اليومية.",
+      badge: "تزامن كلمة بكلمة · +١٨٠ إذاعة",
+      copy: "تجربة قرآنية هادئة تجمع التزامن الدقيق كلمة بكلمة وآية بآية لعشرات القراء مع أكثر من ١٨٠ إذاعة مستقرة، ومكتبة تفسير أوفلاين تضم تفسير الطبري وخواطر الشعراوي.",
       capabilities: [
-        "المصحف الشريف بأنماط قراءة داكنة وورقية وليلية مريحة",
-        "تفسير نصي وصوتي أوفلاين وشروح صوتية مدمجة",
-        "وضع التحفيظ والتكرار المقطعي (A-B) ووضع المراجعة",
-        "مخطط الختمة الذكية بمتابعة الورد اليومي",
-        "إذاعات القرآن الكريم المباشرة على مدار 24/7",
-        "التحقق الفوري من صحة الحديث النبوي داخل الموسوعة"
+        "تزامن دقيق كلمة بكلمة وآية بآية مع عشرات القراء",
+        "أكثر من ١٨٠ إذاعة قرآنية مستقرة، منها إذاعة الشيخ حسن صالح",
+        "تفسير الطبري وخواطر الشيخ الشعراوي والتفسير الميسّر أوفلاين",
+        "مخطط الختمة الذكية بمتابعة الورد اليومي والتذكير المرن",
+        "مصحف بأنماط قراءة مريحة مع وضع التحفيظ والتكرار المقطعي (A-B)",
+        "التحقق الفوري من صحة الحديث النبوي داخل الموسوعة الإسلامية"
       ]
     },
     books: {
-      title: "عالم الكتب الصوتية والروايات",
-      badge: "دعم .m4b والفصول والملاحظات",
-      copy: "مشغل مخصص لعشاق الكتب الطويلة والروايات؛ يحفظ موضع استماعك بالثانية، ويضبط سرعتك المفضلة، ويتيح تدوين الإشارات المرجعية لكل فصل.",
+      title: "الودجت التفاعلية وعالم الكتب الصوتية",
+      badge: "٣ مقاسات ودجت · ٧ ثيمات متناسقة",
+      copy: "تحكّم بالاستماع وانتقل بين عوالمك من الشاشة الرئيسية عبر ٣ مقاسات ودجت تفاعلية تتناسق تلقائياً مع الـ ٧ ثيمات، مع مشغل كتب صوتية يحفظ موضعك وسرعتك وملاحظاتك بدقة.",
       capabilities: [
-        "مشغل كتب احترافي يحفظ الموضع والسرعة لكل كتاب",
-        "استيراد فوري لملفات .m4b المقسّمة لفصول والملفات المحلية",
-        "قنوات كتب صوتية منظمة للروايات والفكر والتاريخ",
-        "تدوين الملاحظات والإشارات المرجعية المرتبطة بالزمن",
-        "تخطي الصمت الذكي لتقليص الوقفات الطويلة في السرد",
+        "الودجت التفاعلية (٣ مقاسات): مصغّر، متكامل، ولوحة العوالم السريعة",
+        "تناسق تلقائي كامل للودجت والواجهة مع الـ ٧ ثيمات دون إعداد يدوي",
+        "مشغل كتب صوتية يحفظ الموضع والسرعة والإشارات المرجعية لكل فصل",
+        "استيراد فوري لملفات .m4b المقسّمة لفصول والملفات الصوتية المحلية",
+        "تخطي الصمت الذكي لتقليص الوقفات الطويلة أثناء السرد",
         "استكمال تلقائي من آخر جملة بمجرد توصيل السماعة"
       ]
     },
     youtube: {
-      title: "يوتيوب ميوزك والبودكاست العربي",
-      badge: "Share to Sada · بلا إعلانات",
-      copy: "استمع للبودكاست العربي المصنّف والمحاضرات والموسيقى في الخلفية بشاشة مطفأة وبدون أي إعلان، مع مكتبة أوفلاين معزولة ومشاركة فورية من تطبيق يوتيوب.",
+      title: "يوتيوب ميوزك والبودكاست",
+      badge: "استكشاف والرائج · مشاركة كملف صوتي",
+      copy: "تصفّح الاستكشاف والتصنيفات والرائج مع بحث مصنّف ومزامنة كاملة لحسابك، اقرأ التعليقات، وشارك أي مقطع كملف صوتي حقيقي مع تشغيل متواصل بالخلفية بلا إعلانات.",
       capabilities: [
-        "تشغيل متواصل في الخلفية ووضع قفل الشاشة بدون إعلانات",
-        "المشاركة المباشرة من يوتيوب إلى صدى (Share to Sada)",
-        "بودكاست عربي مصنّف حسب التقنية والثقافة والتاريخ والدين",
-        "تحميل أوفلاين معزول ومنظم داخل التطبيق لاستماع بلا إنترنت",
-        "مزامنة اختيارية وآمنة لقوائمك واشتراكاتك بحسابك",
-        "قوائم تشغيل ذكية وتبديل فوري بين الصوت والفيديو الخفيف"
+        "استكشاف وتصنيفات والرائج مع بحث مصنّف سريع للبودكاست والمقاطع",
+        "مزامنة كاملة للحساب لقوائم التشغيل والمحفوظات والاشتراكات",
+        "تصفّح التعليقات المباشرة أثناء الاستماع دون مغادرة التطبيق",
+        "مشاركة أي مقطع كملف صوتي حقيقي مباشرة مع أصدقائك",
+        "تشغيل متواصل في الخلفية وشاشة مقفلة بلا إعلانات مع Share to Sada",
+        "تحميل أوفلاين معزول ومنظم داخل التطبيق للاستماع بدون إنترنت"
       ]
     },
     vault: {
-      title: "محرك الصوت الاحترافي والخصوصية",
-      badge: "خزنة بالبصمة + EQ 5-Band",
-      copy: "تحكم استوديو حقيقي في كل تردد صوتي عبر معادل 5 نطاقات، مع خزنة صوتية مشفرة بالبصمة، وأداة استخراج الصوت من الفيديو، ووضع السكون الليلي.",
+      title: "الاستقرار، الخصوصية وتوفير الباقة",
+      badge: "نسخ احتياطي شامل · توفير الباقة",
+      copy: "ثبات أعلى لجلسة التشغيل في الخلفية، نسخ احتياطي شامل لبياناتك وملفاتك، إحصائيات استماع دائمة، وتوفير تلقائي للباقة على بيانات الهاتف إلى جانب خزنتك بالبصمة ومعادل الصوت.",
       capabilities: [
-        "معادل صوتي 5 نطاقات EQ + رادار 3D/8D + Slowed & Reverb",
-        "الخزنة الصوتية الخاصة المحمية ببصمة الإصبع أو القفل الحيوي",
-        "استخراج الصوت من أي فيديو محلي بجودة عالية بضغطة واحدة",
-        "كروت ستوري فخمة للمشاركة بأبعاد 9:16 و 1:1 مع الموجة الحية",
-        "وضع السكون الليلي مع خفض تدريجي ناعم للصوت قبل الإغلاق",
-        "شاشة «إحصائياتي» لتحليل ساعات الاستماع والأوقات المفضلة"
+        "ثبات متين لجلسة التشغيل في الخلفية وعلى شاشة القفل دون انقطاع",
+        "نسخ احتياطي شامل: نسخة خفيفة (JSON) أو شاملة بالملفات (ZIP)",
+        "إحصائيات استماع دائمة تحفظ ساعاتك وأوقاتك المفضلة بأمان",
+        "توفير الباقة تلقائياً بضبط جودة البث الذكي على بيانات الهاتف",
+        "خزنة صوتية خاصة بالبصمة مع استخراج الصوت من أي فيديو محلي",
+        "معادل صوتي 5 نطاقات EQ ورادار 3D/8D ووضع السكون الليلي"
       ]
     }
   };
@@ -4692,7 +4807,7 @@ html[data-lite="true"] .manifesto-word {
       <div class="preview-board">
         <div class="preview-topbar">
           <button type="button" class="preview-btn-pill ${y.sharedActive ? "is-active" : "is-secondary"}" data-act="y-share" aria-pressed="${y.sharedActive}">
-            ${y.sharedActive ? "✓ Share to Sada مستلم الآن" : "↗ Share to Sada · جرّب المشاركة"}
+            ${y.sharedActive ? "✓ جاهز للمشاركة كملف صوتي" : "↗ مشاركة كملف صوتي حقيقي"}
           </button>
           <button type="button" class="preview-btn-pill ${isSaved ? "is-active" : ""}" data-act="y-offline" aria-pressed="${isSaved}">
             ${isSaved ? "✓ محفوظ أوفلاين" : "↓ حفظ الحلقة أوفلاين"}
@@ -4701,7 +4816,7 @@ html[data-lite="true"] .manifesto-word {
 
         ${y.sharedActive ? `
           <div class="preview-toast-banner">
-            <span>تم استلام الرابط مباشرة من يوتيوب — يعمل بالخلفية وشاشة مقفلة بدون إعلانات.</span>
+            <span>يمكنك إرسال أي مقطع مباشرة كملف صوتي حقيقي، أو استلام الروابط فوراً من يوتيوب بلا إعلانات.</span>
           </div>
         ` : ""}
 
@@ -4796,7 +4911,7 @@ html[data-lite="true"] .manifesto-word {
               </div>
             ` : `
               <div class="vault-secret-list">
-                <div class="vault-secret-item"><span>تشفير محلي AES · لا يغادر جهازك</span></div>
+                <div class="vault-secret-item"><span>حماية محلية بالبصمة · نسخ احتياطي (JSON / ZIP)</span></div>
               </div>
             `}
           </button>
@@ -5976,37 +6091,54 @@ html[data-lite="true"] .manifesto-word {
   }
 
   async function initGitHubRelease() {
+    if (typeof fetch !== "function") return;
     const endpoint = "https://api.github.com/repos/ABDO-A-E/sada/releases/latest";
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 4500) : null;
+
     try {
-      const res = await fetch(endpoint, {
+      const fetchOpts = {
         cache: "no-store",
         headers: { Accept: "application/vnd.github+json" }
-      });
+      };
+      if (controller) fetchOpts.signal = controller.signal;
+
+      const res = await fetch(endpoint, fetchOpts);
       if (!res.ok) return;
       const data = await res.json();
+      if (!data || typeof data !== "object") return;
 
-      const tag = data.tag_name || "v2.2.1";
+      const rawTag = typeof data.tag_name === "string" ? data.tag_name.trim() : "";
+      if (rawTag) {
+        document.querySelectorAll("[data-release-tag]").forEach((el) => { el.textContent = rawTag; });
+      }
+
       const assets = Array.isArray(data.assets) ? data.assets : [];
       const apkAsset =
         assets.find((a) => /^sada\.apk$/i.test(a.name || "")) ||
         assets.find((a) => /\.apk$/i.test(a.name || ""));
 
-      const downloadUrl = (apkAsset && apkAsset.browser_download_url) ? apkAsset.browser_download_url : FALLBACK_URL;
-      const sizeText = (apkAsset && typeof apkAsset.size === "number" && apkAsset.size > 0)
-        ? `${(apkAsset.size / (1024 * 1024)).toFixed(1)} MB`
-        : "11.7 MB";
-      const dateText = formatArabicDate(data.published_at);
+      if (apkAsset && typeof apkAsset.size === "number" && apkAsset.size > 0) {
+        const sizeText = `${(apkAsset.size / (1024 * 1024)).toFixed(1)} MB`;
+        document.querySelectorAll("[data-release-size]").forEach((el) => { el.textContent = sizeText; });
+      }
 
-      document.querySelectorAll("[data-release-tag]").forEach((el) => { el.textContent = tag; });
-      document.querySelectorAll("[data-release-size]").forEach((el) => { el.textContent = sizeText; });
-      document.querySelectorAll("[data-release-date]").forEach((el) => { el.textContent = dateText; });
-      document.querySelectorAll("[data-download-link]").forEach((a) => { a.setAttribute("href", downloadUrl); });
+      if (data.published_at) {
+        const dateText = formatArabicDate(data.published_at);
+        document.querySelectorAll("[data-release-date]").forEach((el) => { el.textContent = dateText; });
+      }
+
+      document.querySelectorAll("[data-download-link]").forEach((a) => {
+        a.setAttribute("href", FALLBACK_URL);
+      });
 
       const ghLink = document.getElementById("release-github-link");
-      if (ghLink && data.html_url) ghLink.setAttribute("href", data.html_url);
+      if (ghLink && typeof data.html_url === "string" && /^https:\/\/github\.com\//i.test(data.html_url)) {
+        ghLink.setAttribute("href", data.html_url);
+      }
 
       const statusPill = document.getElementById("release-status-pill");
-      if (statusPill) statusPill.textContent = "محدّث مباشرة";
+      if (statusPill && rawTag) statusPill.textContent = "محدّث مباشرة";
 
       const notes = extractNotes(data.body);
       const notesList = document.getElementById("release-notes-list");
@@ -6019,7 +6151,9 @@ html[data-lite="true"] .manifesto-word {
         });
       }
     } catch (err) {
-      // Keep graceful static fallback (v2.2.1 / 11.7 MB / FALLBACK_URL)
+      // Keep graceful static fallback (v2.6.0 / FALLBACK_URL) silently for file:// or offline usage
+    } finally {
+      if (timer) clearTimeout(timer);
     }
   }
 
